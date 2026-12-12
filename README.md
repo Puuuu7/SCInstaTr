@@ -24,7 +24,7 @@ Ayarlara girmek için [aşağıdaki bölüme](#ayarları-açma) bak.
 ---
 
 # Bu forkta eklenenler
-Ayarların konumu: **SCInsta Ayarları → "Kasa, sınırlar ve yedek"**, **"Otomatik kayıt ve analiz"** ve
+Ayarların konumu: **SCInsta Ayarları → "Kasa, sınırlar ve yedek"**, **"Otomatik kayıt, sohbet kilidi, analiz"** ve
 **"Feature Flags (deneysel)"**.
 
 ### Medya kasası ve kayıt
@@ -34,13 +34,12 @@ Ayarların konumu: **SCInsta Ayarları → "Kasa, sınırlar ve yedek"**, **"Oto
 - **Profil fotoğrafını büyüt**: Profil fotoğrafına basılı tut; yüksek çözünürlüklü tam ekran görüntüleyici açılır (yakınlaştırma, paylaş, kasaya kaydet).
 
 ### Gizlilik
-- **Sohbet kilidi (gizli)**: Ayarlarda ve sohbette hiçbir düğmesi yok. Sohbetin içinde **üç parmakla yaklaşık 1,2 sn basılı tut**: kilitle / kilidi kaldır. Mesajlar (gelen kutusu) ekranında aynı hareket kilitli sohbetler yöneticisini açar. Kilitli sohbet Face ID / şifre olmadan açılmaz; listede bulanık görünür ya da gizlenir; uygulamadan çıkınca kilit yeniden devreye girer.
+- **Sohbet kilidi**: Kilitli sohbet Face ID / şifre olmadan açılmaz; listede bulanık görünür ya da gizlenir; uygulamadan çıkınca kilit yeniden devreye girer. Anahtarlar ve yönetici ayarlarda. Bir sohbeti kilitlemek için sohbetin içinde **üç parmakla yaklaşık 1,2 sn basılı tut** (sohbette görünen düğme yok); aynı hareket Mesajlar ekranında yöneticiyi açar.
 - **Silinen mesaj günlüğü**: Karşı tarafın geri aldığı düz metin mesajları yerel listede tutar.
 - **Sahte konum**: Instagram'a gerçek konum yerine seçtiğin koordinatları verir.
 
 ### Takip ve analiz
 - **Profile Analyzer**: Seni geri takip etmeyenler, takip etmediklerin, önceki analize göre yeni ve ayrılan takipçiler. Yalnızca butona basınca çalışır.
-- **Geri takip göstergesi**: Başkasının profilinde, sayıların altında "Seni takip ediyor / etmiyor" yazar.
 
 ### Araçlar
 - **Reels süre sınırı**: Ana Reels sekmesinde geçen süreyi sayar; günlük sınır dolunca tam ekran uyarı. Bugün ve son 7 gün özeti.
@@ -51,15 +50,14 @@ Ayarların konumu: **SCInsta Ayarları → "Kasa, sınırlar ve yedek"**, **"Oto
 Ayrıntılı notlar ve sınırlar için [OZELLIKLER.md](OZELLIKLER.md) dosyasına bak.
 
 ### Instagram'a istek gönderen özellikler
-Eklentinin çoğu yalnızca cihazda çalışır. Üçü Instagram'ın mobil API'sine, senin oturumunla istek gönderir:
+Eklentinin çoğu yalnızca cihazda çalışır. İkisi Instagram'ın mobil API'sine, senin oturumunla istek gönderir:
 
 | Özellik | Ne zaman | İstek |
 |---|---|---|
 | Profile Analyzer | Yalnızca butona basınca | Takipçi ve takip edilen listeleri, sayfalar arası 2–4,5 sn bekleyerek |
-| Geri takip göstergesi | Bir profil açılınca | Tek `friendships/show` çağrısı, 15 dk önbellek |
 | Profil fotoğrafını büyüt | Fotoğrafa basılı tutunca | Tek hesap sorgusu (yüksek çözünürlük için) |
 
-Instagram bir sınır koyarsa (rate limit, checkpoint) bu üçü 24 saat boyunca kapanır. Bu, hesabın kısıtlanma riskini
+Instagram bir sınır koyarsa (rate limit, checkpoint) bu ikisi 24 saat boyunca kapanır. Bu, hesabın kısıtlanma riskini
 sıfırlamaz; özellikle büyük hesaplarda Profile Analyzer'ı seyrek kullan.
 
 ---

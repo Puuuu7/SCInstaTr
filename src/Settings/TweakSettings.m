@@ -6,6 +6,7 @@
 #import "SCIStorageInfo.h"
 #import "../Features/General/SCIFakeLocation.h"
 #import "../Features/StoriesAndMessages/SCIAutoSave.h"
+#import "../Features/StoriesAndMessages/SCILockedChats.h"
 #import "../Features/Insights/SCIProfileAnalyzer.h"
 #import "../Features/Experimental/SCIFeatureFlags.h"
 
@@ -250,7 +251,7 @@
                                             ]
                                         }]
                 ],
-                [SCISetting navigationCellWithTitle:@"Otomatik kayıt ve analiz"
+                [SCISetting navigationCellWithTitle:@"Otomatik kayıt, sohbet kilidi, analiz"
                                            subtitle:@""
                                                icon:[SCISymbol symbolWithName:@"eye.slash"]
                                         navSections:@[@{
@@ -266,12 +267,21 @@
                                             @"footer": @"Kayıtlar \"Kasa, sınırlar ve yedek\" sayfasındaki medya kasasına düşer. Yalnızca ekranda gerçekten gördüğün medya kaydedilir, Instagram'a ek istek gönderilmez. Başka birinin tek seferlik mesajını saklamadan önce onun gizliliğini düşün."
                                         },
                                         @{
+                                            @"header": @"Sohbet kilidi",
+                                            @"rows": @[
+                                                [SCISetting switchCellWithTitle:@"Sohbet kilidini kullan" subtitle:@"Kilitli sohbetler Face ID / şifre olmadan açılmaz" defaultsKey:@"chat_lock"],
+                                                [SCISetting switchCellWithTitle:@"Kilitli sohbetleri listeden gizle" subtitle:@"Kapalıyken satırlar bulanık görünür" defaultsKey:@"chat_lock_hide_rows"],
+                                                [SCISetting buttonCellWithTitle:@"Kilitli sohbetleri yönet" subtitle:@"Listeyi gör, kilidi kaldır" icon:[SCISymbol symbolWithName:@"lock"] action:^(void) { [SCILockedChats presentManager]; }],
+                                                [SCISetting buttonCellWithTitle:@"Kilitli sohbetleri göster" subtitle:@"Kimliğini doğrulayınca Instagram'dan çıkana kadar listede görünür" icon:[SCISymbol symbolWithName:@"eye"] action:^(void) { [SCILockedChats revealForThisSession]; }]
+                                            ],
+                                            @"footer": @"Bir sohbeti kilitlemek için sohbetin içinde üç parmakla yaklaşık 1 sn basılı tut (sohbette görünen bir düğme yoktur). Aynı hareket Mesajlar ekranında yöneticiyi açar. Sohbet kimliğiyle tanınır, yani ad değişse de kilit kalır. Instagram'ın iç yapısına bağlıdır; bir güncellemeden sonra çalışmayabilir. Kilit yalnızca bu cihazda geçerlidir ve uygulama değiştiricideki önizlemeyi gizlemez."
+                                        },
+                                        @{
                                             @"header": @"Profil",
                                             @"rows": @[
-                                                [SCISetting switchCellWithTitle:@"Geri takip göstergesi" subtitle:@"Başkasının profilinde seni takip edip etmediğini sayıların altında gösterir" defaultsKey:@"follow_indicator"],
                                                 [SCISetting switchCellWithTitle:@"Profil fotoğrafını büyüt" subtitle:@"Profil fotoğrafına basılı tut: tam ekran, yakınlaştırma, paylaş, kasaya kaydet. Açıkken aynı hareketteki hızlı kaydetme yerine bu açılır" defaultsKey:@"zoom_profile_photo"]
                                             ],
-                                            @"footer": @"Geri takip göstergesi bir profili açtığında Instagram'ın kendi takip durumu çağrısını tek sefer yapar ve 15 dakika hatırlar; kendi profilinde çalışmaz. Fotoğrafı büyütürken yüksek çözünürlük için basılı tutma anında tek bir hesap sorgusu yapılır."
+                                            @"footer": @"Yüksek çözünürlük için fotoğrafa basılı tuttuğun anda Instagram'a tek bir hesap sorgusu gönderilir."
                                         },
                                         @{
                                             @"header": @"Profile Analyzer",
