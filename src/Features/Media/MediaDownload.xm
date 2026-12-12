@@ -1,6 +1,10 @@
+#import <objc/runtime.h>
+
 #import "../../InstagramHeaders.h"
 #import "../../Utils.h"
 #import "../../Downloader/Download.h"
+#import "../SCIRuntimeHelpers.h"
+#import "../Profile/SCIProfilePhotoViewer.h"
 
 static SCIDownloadDelegate *imageDownloadDelegate;
 static SCIDownloadDelegate *videoDownloadDelegate;
@@ -335,13 +339,18 @@ static void initDownloaders () {
 - (void)didMoveToSuperview {
     %orig;
 
-    if ([SCIUtils getBoolPref:@"save_profile"]) {
+    if ([SCIUtils getBoolPref:@"save_profile"] || [SCIUtils getBoolPref:@"zoom_profile_photo"]) {
         [self addLongPressGestureRecognizer];
     }
 
     return;
 }
 %new - (void)addLongPressGestureRecognizer {
+    // didMoveToSuperview can run many times for the same view: add the gesture only once
+    static const char kInstalledKey;
+    if (objc_getAssociatedObject(self, &kInstalledKey)) return;
+    objc_setAssociatedObject(self, &kInstalledKey, @YES, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+
     NSLog(@"[SCInsta] Adding profile picture long press gesture recognizer");
 
     UILongPressGestureRecognizer *longPress = [[UILongPressGestureRecognizer alloc] initWithTarget:self action:@selector(handleLongPress:)];
@@ -358,6 +367,19 @@ static void initDownloaders () {
 
     NSURL *imageUrl = imageSpecifier.url;
     if (!imageUrl) return;
+
+    // Full-screen viewer with the high-resolution picture
+    if ([SCIUtils getBoolPref:@"zoom_profile_photo"]) {
+        id user = SCIReadValue(self, @"userGQL");
+
+        NSString *pk = SCIStringFromIdentifier(SCIReadValue(user, @"pk"));
+        id username = SCIReadValue(user, @"username");
+
+        [SCIProfilePhotoViewer presentWithThumbnailURL:imageUrl
+                                                userPK:pk
+                                              username:([username isKindOfClass:[NSString class]] ? username : nil)];
+        return;
+    }
 
     // Download image & preview in quick look
     initDownloaders();

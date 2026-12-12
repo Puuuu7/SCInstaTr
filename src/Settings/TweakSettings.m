@@ -266,6 +266,14 @@
                                             @"footer": @"Kayıtlar \"Kasa, sınırlar ve yedek\" sayfasındaki medya kasasına düşer. Yalnızca ekranda gerçekten gördüğün medya kaydedilir, Instagram'a ek istek gönderilmez. Başka birinin tek seferlik mesajını saklamadan önce onun gizliliğini düşün."
                                         },
                                         @{
+                                            @"header": @"Profil",
+                                            @"rows": @[
+                                                [SCISetting switchCellWithTitle:@"Geri takip göstergesi" subtitle:@"Başkasının profilinde seni takip edip etmediğini sayıların altında gösterir" defaultsKey:@"follow_indicator"],
+                                                [SCISetting switchCellWithTitle:@"Profil fotoğrafını büyüt" subtitle:@"Profil fotoğrafına basılı tut: tam ekran, yakınlaştırma, paylaş, kasaya kaydet. Açıkken aynı hareketteki hızlı kaydetme yerine bu açılır" defaultsKey:@"zoom_profile_photo"]
+                                            ],
+                                            @"footer": @"Geri takip göstergesi bir profili açtığında Instagram'ın kendi takip durumu çağrısını tek sefer yapar ve 15 dakika hatırlar; kendi profilinde çalışmaz. Fotoğrafı büyütürken yüksek çözünürlük için basılı tutma anında tek bir hesap sorgusu yapılır."
+                                        },
+                                        @{
                                             @"header": @"Profile Analyzer",
                                             @"rows": @[
                                                 [SCISetting buttonCellWithTitle:@"Analizi başlat" subtitle:@"Seni geri takip etmeyenler, yeni takipçiler, takibi bırakanlar" icon:[SCISymbol symbolWithName:@"person.2"] action:^(void) { [SCIProfileAnalyzer startAnalysisFromCurrentController]; }],

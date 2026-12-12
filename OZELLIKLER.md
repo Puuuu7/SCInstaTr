@@ -16,6 +16,8 @@ SCInsta v1.1.1 üzerine, arayüzü Türkçe olan ek özellikler. Ayarlar:
 | Tek seferlik mesaj kaydı | Açıp izlediğin tek seferlik / tekrar izlenebilir DM fotoğraf ve videoları kasaya kopyalanır. |
 | Sohbet kilidi (gizli) | Ayarlarda ve sohbette görünen hiçbir düğmesi yok. Sohbetin içinde **üç parmakla yaklaşık 1,2 sn basılı tut**: kilitle / kilidi kaldır menüsü açılır. Mesajlar (gelen kutusu) ekranında aynı hareket kilitli sohbetler yöneticisini açar (Face ID / şifre ister). Kilitli sohbet Face ID / şifre olmadan açılmaz; listede bulanık görünür veya gizlenir. Uygulamadan çıkınca kilit yeniden devreye girer. |
 | Feature Flags | Instagram'ın deney ve yapılandırma yanıtlarını yalnızca bu cihazda değiştirir. Gözlemle, ara, deneyi adıyla zorla açık / kapalı yap; sayısal parametreleri kimliğiyle değiştir. Ana şalter kapalıyken hiçbir şeye dokunmaz. |
+| Geri takip göstergesi | Başkasının profili açılınca sayıların altına "Seni takip ediyor / etmiyor / sana istek gönderdi" yazar. Ayar: Otomatik kayıt ve analiz → Profil. |
+| Profil fotoğrafını büyüt | Profil fotoğrafına basılı tutunca tam ekran görüntüleyici: önce küçük sürüm, ardından yüksek çözünürlük; yakınlaştır, paylaş, kasaya kaydet. Açıkken aynı hareketteki hızlı kaydetme yerine bu açılır. |
 | Profile Analyzer | Seni geri takip etmeyenler, takip etmediklerin, önceki analize göre yeni ve ayrılan takipçiler. Yalnızca butona basınca çalışır. |
 
 ## Önemli notlar
@@ -45,4 +47,9 @@ SCInsta v1.1.1 üzerine, arayüzü Türkçe olan ek özellikler. Ayarlar:
   10.000 hesap; iki analiz arası en az 15 dk; Instagram sınır koyarsa 24 saat kapanır. Arka planda hiçbir şey
   çalışmaz. Yine de bu istekler hesabın kısıtlanma riskini sıfırlamaz; büyük hesaplarda dikkatli kullan.
   Anlık görüntüler `Documents/SCInstaAnalyzer` içinde tutulur (en fazla 6).
+- Geri takip göstergesi `IGProfileViewController` açılınca `friendships/show/<id>/` çağrısını tek sefer yapar, 15 dk
+  hatırlar; kendi profilinde çalışmaz. Sayıların bulunduğu satır (`StatButtonContainerView`) bulunamazsa sonucu kısa bir
+  bildirim olarak gösterir. Profil fotoğrafı görüntüleyici yüksek çözünürlük için `users/<id>/info/` çağrısını yalnızca
+  fotoğrafa basılı tutunca yapar. Bu iki özellik de Profile Analyzer'ın 24 saatlik sınır duraklamasına uyar: Instagram
+  sınır koyarsa üçü birden kapanır.
 - Lisans: GPL-3.0 (SCInsta ile aynı).
