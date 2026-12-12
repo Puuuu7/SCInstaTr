@@ -6,8 +6,8 @@
 #import "SCIStorageInfo.h"
 #import "../Features/General/SCIFakeLocation.h"
 #import "../Features/StoriesAndMessages/SCIAutoSave.h"
-#import "../Features/StoriesAndMessages/SCILockedChats.h"
 #import "../Features/Insights/SCIProfileAnalyzer.h"
+#import "../Features/Experimental/SCIFeatureFlags.h"
 
 @implementation SCITweakSettings
 
@@ -250,7 +250,7 @@
                                             ]
                                         }]
                 ],
-                [SCISetting navigationCellWithTitle:@"Otomatik kayıt, sohbet kilidi, analiz"
+                [SCISetting navigationCellWithTitle:@"Otomatik kayıt ve analiz"
                                            subtitle:@""
                                                icon:[SCISymbol symbolWithName:@"eye.slash"]
                                         navSections:@[@{
@@ -266,16 +266,6 @@
                                             @"footer": @"Kayıtlar \"Kasa, sınırlar ve yedek\" sayfasındaki medya kasasına düşer. Yalnızca ekranda gerçekten gördüğün medya kaydedilir, Instagram'a ek istek gönderilmez. Başka birinin tek seferlik mesajını saklamadan önce onun gizliliğini düşün."
                                         },
                                         @{
-                                            @"header": @"Sohbet kilidi",
-                                            @"rows": @[
-                                                [SCISetting switchCellWithTitle:@"Sohbet kilidini kullan" subtitle:@"Kilitli sohbetler Face ID / şifre olmadan açılmaz. Sohbetin içinde sağ üstte kilit düğmesi çıkar" defaultsKey:@"chat_lock"],
-                                                [SCISetting switchCellWithTitle:@"Kilitli sohbetleri listeden gizle" subtitle:@"Kapalıyken satırlar bulanık görünür" defaultsKey:@"chat_lock_hide_rows"],
-                                                [SCISetting buttonCellWithTitle:@"Kilitli sohbetleri yönet" subtitle:@"Listeyi gör, kilidi kaldır" icon:[SCISymbol symbolWithName:@"lock"] action:^(void) { [SCILockedChats presentManager]; }],
-                                                [SCISetting buttonCellWithTitle:@"Kilitli sohbetleri göster" subtitle:@"Kimliğini doğrulayınca Instagram'dan çıkana kadar listede görünür" icon:[SCISymbol symbolWithName:@"eye"] action:^(void) { [SCILockedChats revealForThisSession]; }]
-                                            ],
-                                            @"footer": @"Sohbet kimliğiyle tanınır, yani ad değişse de kilit kalır. Instagram'ın iç yapısına bağlıdır; bir güncellemeden sonra çalışmayabilir. Kilit yalnızca bu cihazda geçerlidir ve uygulama değiştiricideki önizlemeyi gizlemez."
-                                        },
-                                        @{
                                             @"header": @"Profile Analyzer",
                                             @"rows": @[
                                                 [SCISetting buttonCellWithTitle:@"Analizi başlat" subtitle:@"Seni geri takip etmeyenler, yeni takipçiler, takibi bırakanlar" icon:[SCISymbol symbolWithName:@"person.2"] action:^(void) { [SCIProfileAnalyzer startAnalysisFromCurrentController]; }],
@@ -285,6 +275,18 @@
                                                 }]
                                             ],
                                             @"footer": @"Yalnızca butona basınca çalışır, arka planda hiçbir şey yapmaz. Listeler yavaş aralıklarla çekilir ve Instagram sınır koyarsa analiz 24 saat kapanır. Yine de her ek istek hesabının kısıtlanma riskini biraz artırır. Önceki analiz olmadan yeni ve ayrılan takipçiler gösterilemez."
+                                        }]
+                ],
+                [SCISetting navigationCellWithTitle:@"Feature Flags (deneysel)"
+                                           subtitle:@""
+                                               icon:[SCISymbol symbolWithName:@"flag"]
+                                        navSections:@[@{
+                                            @"header": @"Feature Flags",
+                                            @"rows": @[
+                                                [SCISetting switchCellWithTitle:@"Feature Flags'i etkinleştir" subtitle:@"Instagram'ın deney ve yapılandırma yanıtlarını bu cihazda değiştirmeye izin verir" defaultsKey:@"ff_enabled" requiresRestart:YES],
+                                                [SCISetting buttonCellWithTitle:@"Düzenleyiciyi aç" subtitle:@"Gözlemle, ara, zorla açık / kapalı yap" icon:[SCISymbol symbolWithName:@"slider.horizontal.3"] action:^(void) { [SCIFeatureFlagsViewController present]; }]
+                                            ],
+                                            @"footer": @"Yalnızca bu cihazda, Instagram'a hiçbir şey göndermeden uygulamanın aldığı yanıtı değiştirir. Hesabına ek bir risk getirmez ama yanlış bir ayar uygulamanın çökmesine ya da bozuk görünmesine yol açabilir. Üst üste üç kararsız açılışta tüm ayarlar otomatik silinir ve özellik kapanır. Adını bilmediğin bir şeyi değiştirme."
                                         }]
                 ]
             ]

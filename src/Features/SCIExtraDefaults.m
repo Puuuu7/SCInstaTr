@@ -6,6 +6,7 @@
 __attribute__((constructor)) static void SCIRegisterExtraDefaults(void) {
     [[NSUserDefaults standardUserDefaults] registerDefaults:@{
         @"vault_require_auth": @(YES),
+        @"chat_lock": @(YES),
         @"reels_time_limit_minutes": @(30)
     }];
 }

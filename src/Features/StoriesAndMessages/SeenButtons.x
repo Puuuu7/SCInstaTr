@@ -1,7 +1,6 @@
 #import "../../InstagramHeaders.h"
 #import "../../Tweak.h"
 #import "../../Utils.h"
-#import "SCILockedChats.h"
 
 // Seen buttons (in DMs)
 // - Enables no seen for messages
@@ -34,11 +33,6 @@
         } else {
             [dmVisualMsgsViewedButton setTintColor:UIColor.labelColor];
         }
-    }
-
-    // Chat lock button
-    if ([SCIUtils getBoolPref:@"chat_lock"]) {
-        [new_items addObject:[SCILockedChats lockBarButtonItem]];
     }
 
     %orig([new_items copy]);

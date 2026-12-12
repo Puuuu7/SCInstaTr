@@ -1,8 +1,8 @@
 # SCInstaTr — SCInsta'ya eklenenler
 
 SCInsta v1.1.1 üzerine, arayüzü Türkçe olan ek özellikler. Ayarlar:
-**SCInsta Ayarları → "Kasa, sınırlar ve yedek"** ve
-**"Otomatik kayıt, sohbet kilidi, analiz"**.
+**SCInsta Ayarları → "Kasa, sınırlar ve yedek"**,
+**"Otomatik kayıt ve analiz"** ve **"Feature Flags (deneysel)"**.
 
 | Özellik | Açıklama |
 |---|---|
@@ -14,7 +14,8 @@ SCInsta v1.1.1 üzerine, arayüzü Türkçe olan ek özellikler. Ayarlar:
 | Depolama | Kasa, günlük ve önbellek boyutlarını gösterir; önbelleği temizler. |
 | Hikâye otomatik kaydı | Ekranda gerçekten izlediğin hikâyeler (yaklaşık 2 sn görününce) medya kasasına kopyalanır. Aynı medya iki kez kaydedilmez. |
 | Tek seferlik mesaj kaydı | Açıp izlediğin tek seferlik / tekrar izlenebilir DM fotoğraf ve videoları kasaya kopyalanır. |
-| Sohbet kilidi | Sohbetin içinde sağ üstteki kilit düğmesiyle kilitlersin. Kilitli sohbet Face ID / şifre olmadan açılmaz; listede bulanık görünür veya gizlenir. Uygulamadan çıkınca kilit yeniden devreye girer. |
+| Sohbet kilidi (gizli) | Ayarlarda ve sohbette görünen hiçbir düğmesi yok. Sohbetin içinde **üç parmakla yaklaşık 1,2 sn basılı tut**: kilitle / kilidi kaldır menüsü açılır. Mesajlar (gelen kutusu) ekranında aynı hareket kilitli sohbetler yöneticisini açar (Face ID / şifre ister). Kilitli sohbet Face ID / şifre olmadan açılmaz; listede bulanık görünür veya gizlenir. Uygulamadan çıkınca kilit yeniden devreye girer. |
+| Feature Flags | Instagram'ın deney ve yapılandırma yanıtlarını yalnızca bu cihazda değiştirir. Gözlemle, ara, deneyi adıyla zorla açık / kapalı yap; sayısal parametreleri kimliğiyle değiştir. Ana şalter kapalıyken hiçbir şeye dokunmaz. |
 | Profile Analyzer | Seni geri takip etmeyenler, takip etmediklerin, önceki analize göre yeni ve ayrılan takipçiler. Yalnızca butona basınca çalışır. |
 
 ## Önemli notlar
@@ -29,6 +30,16 @@ SCInsta v1.1.1 üzerine, arayüzü Türkçe olan ek özellikler. Ayarlar:
   üzerinden çalışır. Kilit sohbet kimliğiyle tanınır. Listede satırı tamamen gizleme (satır yüksekliğini küçültür)
   en riskli kısımdır; sorun çıkarsa "Kilitli sohbetleri listeden gizle" seçeneğini kapat, bulanık görünüm yeterlidir.
   Uygulama değiştiricideki önizleme gizlenmez.
+- Sohbet kilidi gizli hareketi sohbet ekranı ve gelen kutusu görünümlerine eklenir; hareket çalışmazsa
+  (üç parmak başka bir şeyle çakışırsa) sohbeti açıp birkaç kez dene. Kilit yöneticisi yalnızca gelen kutusundan
+  açılır; "Instagram'dan çıkana kadar göster" ve "satırları gizle" seçenekleri o ekranın içindedir.
+- Feature Flags: `MetaLocalExperiment` (`groupName`, `peekGroupName`) ve `IGMobileConfigContextManager`
+  (`getBool:`, `getInt64:` ve varsayılanlı biçimleri) hook'lanır; her biri sınıf, yöntem, argüman sayısı ve dönüş
+  tipi doğrulanmadan takılmaz. Deney adı eşlemesi "içerir" biçimindedir (en az 8 karakter), parametreler yalnızca
+  kimlikle değişir. Ana şalteri değiştirince uygulamayı yeniden başlat. Hata koruması: etkinken üst üste 3 açılış
+  kararlı sayılmazsa (30 sn çalışmadan veya arka plana gitmeden kapanırsa) tüm ayarlar silinir ve özellik kapanır.
+  Bu sayaç etkinleştirilmemişken çalışmaz. Geçersiz kılmalar ayar yedeğine girmez. Yanlış bir ayar uygulamanın
+  çökmesine ya da bozuk görünmesine yol açabilir; adını bilmediğin bir şeyi değiştirme.
 - Profile Analyzer, Instagram uygulamasının kendi takipçi listesi çağrısını (`friendships/<id>/followers` ve
   `following`) senin oturumunla yapar. Sayfalar arası 2–4,5 sn, her 10 sayfada ek 10 sn bekler; her liste en fazla
   10.000 hesap; iki analiz arası en az 15 dk; Instagram sınır koyarsa 24 saat kapanır. Arka planda hiçbir şey

@@ -10,6 +10,7 @@
 - (void)viewWillAppear:(BOOL)animated {
     %orig;
 
+    [SCILockedChats installSecretGestureOnView:self.view forThread:YES];
     [SCILockedChats gateThreadController:self];
 }
 - (void)viewDidDisappear:(BOOL)animated {
@@ -19,11 +20,13 @@
 }
 %end
 
-// Remembers the inbox so that the list can be refreshed after "show locked chats"
+// Remembers the inbox so that the list can be refreshed after "show locked chats",
+// and carries the hidden gesture that opens the manager
 %hook IGDirectInboxViewController
 - (void)viewDidAppear:(BOOL)animated {
     %orig;
 
+    [SCILockedChats installSecretGestureOnView:self.view forThread:NO];
     [SCILockedChats inboxDidAppear:self];
 }
 %end

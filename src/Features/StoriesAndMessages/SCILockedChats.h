@@ -22,14 +22,18 @@ NS_ASSUME_NONNULL_BEGIN
 // Thread screen
 + (void)gateThreadController:(UIViewController *)controller;
 + (void)threadControllerDidDisappear:(UIViewController *)controller;
-+ (UIBarButtonItem *)lockBarButtonItem;
+// Hidden entry point: hold three fingers on the screen for about a second.
+// In a thread it opens the lock menu, in the inbox it opens the manager.
++ (void)installSecretGestureOnView:(UIView *)view forThread:(BOOL)forThread;
++ (void)presentThreadMenu;
 
 // Inbox list
 + (void)inboxDidAppear:(UIViewController *)inbox;
 + (void)applyToInboxCell:(id)cell viewModel:(id)viewModel;
 + (BOOL)shouldCollapseViewModel:(id)viewModel;
++ (void)reloadInbox;
 
-// Settings actions
+// Manager (reached only through the gesture)
 + (void)presentManager;
 + (void)revealForThisSession;
 

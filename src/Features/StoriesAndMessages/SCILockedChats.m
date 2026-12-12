@@ -70,6 +70,16 @@ static const NSTimeInterval kGraceAfterLeaving = 45.0;
 @end
 
 
+// MARK: - Gesture recognizer used to reach the lock menus
+
+@interface SCISecretLongPress : UILongPressGestureRecognizer
+@property (nonatomic) BOOL forThread;
+@end
+
+@implementation SCISecretLongPress
+@end
+
+
 // MARK: - State
 
 static NSMutableDictionary<NSString *, NSDate *> *unlockedUntil;
@@ -372,48 +382,76 @@ static void SCICollectTopLabels(UIView *view, CGFloat maxY, NSMutableArray<UILab
     }
 }
 
-// MARK: - Lock button inside a thread
+// MARK: - Secret gesture (the only way in: no buttons, no settings rows)
 
-+ (UIBarButtonItem *)lockBarButtonItem {
-    return [[UIBarButtonItem alloc] initWithImage:[UIImage systemImageNamed:@"lock"]
-                                            style:UIBarButtonItemStylePlain
-                                           target:self
-                                           action:@selector(lockButtonTapped:)];
++ (BOOL)gestureRecognizer:(UIGestureRecognizer *)gestureRecognizer shouldRecognizeSimultaneouslyWithGestureRecognizer:(UIGestureRecognizer *)otherGestureRecognizer {
+    return YES;
 }
 
-+ (void)lockButtonTapped:(id)sender {
++ (void)installSecretGestureOnView:(UIView *)view forThread:(BOOL)forThread {
+    if (!view) return;
+
+    for (UIGestureRecognizer *existing in view.gestureRecognizers) {
+        if ([existing isKindOfClass:[SCISecretLongPress class]]) return;
+    }
+
+    // Three fingers held for a little over a second: not used by iOS or Instagram
+    SCISecretLongPress *press = [[SCISecretLongPress alloc] initWithTarget:self action:@selector(secretGestureFired:)];
+    press.forThread = forThread;
+    press.numberOfTouchesRequired = 3;
+    press.minimumPressDuration = 1.2;
+    press.allowableMovement = 60;
+    press.cancelsTouchesInView = NO;
+    press.delegate = (id<UIGestureRecognizerDelegate>)self;
+
+    [view addGestureRecognizer:press];
+}
+
++ (void)secretGestureFired:(SCISecretLongPress *)press {
+    if (press.state != UIGestureRecognizerStateBegan) return;
+
     [self ensureState];
 
+    // A tiny tick so that you know it registered, nothing visible
+    UIImpactFeedbackGenerator *feedback = [[UIImpactFeedbackGenerator alloc] initWithStyle:UIImpactFeedbackStyleLight];
+    [feedback impactOccurred];
+
+    if (press.forThread) {
+        [self presentThreadMenu];
+    }
+    else {
+        [self presentManager];
+    }
+}
+
+// Inside a thread: lock it, or remove its lock
++ (void)presentThreadMenu {
     UIViewController *root = SCIActiveWindow().rootViewController;
     UIViewController *thread = SCIFindViewController(topMostController(), NSClassFromString(@"IGDirectThreadViewController"))
                             ?: SCIFindViewController(root, NSClassFromString(@"IGDirectThreadViewController"));
 
     if (!thread || !thread.isViewLoaded || !thread.view.window) {
-        [SCIUtils showErrorHUDWithDescription:@"Bu düğme yalnızca bir sohbetin içinde çalışır"];
+        NSLog(@"[SCInsta] Chat lock: no visible thread for the gesture");
         return;
     }
 
     NSString *identifier = [self identifierForThreadObject:thread];
     if (identifier.length == 0) {
-        [SCIUtils showErrorHUDWithDescription:@"Bu sohbetin kimliği okunamadı, bu Instagram sürümünde kilitlenemiyor"];
+        NSLog(@"[SCInsta] Chat lock: thread id could not be read");
         return;
     }
 
     NSString *name = [self displayNameForThreadController:thread] ?: @"Sohbet";
     BOOL locked = [self isLockedIdentifier:identifier];
 
-    UIAlertController *alert = [UIAlertController alertControllerWithTitle:(locked ? @"Bu sohbet kilitli" : @"Bu sohbeti kilitle")
-                                                                   message:(locked ? @"Kilidi kaldırmak için kimliğini doğrulaman gerekir."
-                                                                                   : @"Sohbeti açmak için Face ID / şifre istenir. Bu cihazda geçerlidir.")
+    UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"Sohbet kilidi"
+                                                                   message:(locked ? @"Bu sohbet kilitli." : @"Bu sohbeti açmak için Face ID / şifre istensin mi?")
                                                             preferredStyle:UIAlertControllerStyleAlert];
 
     if (locked) {
         [alert addAction:[UIAlertAction actionWithTitle:@"Kilidi kaldır" style:UIAlertActionStyleDestructive handler:^(UIAlertAction *action) {
             [self authenticateWithReason:@"Sohbet kilidini kaldır" completion:^(BOOL success) {
-                if (!success) return;
-
-                [self removeIdentifier:identifier];
-                [SCIUtils showSuccessHUDWithDescription:@"Kilit kaldırıldı"];
+                if (success) [self removeIdentifier:identifier];
             }];
         }]];
     }
@@ -423,12 +461,14 @@ static void SCICollectTopLabels(UIView *view, CGFloat maxY, NSMutableArray<UILab
 
             // You are already inside, so no prompt until you leave
             unlockedUntil[identifier] = [NSDate distantFuture];
-
-            [SCIUtils showSuccessHUDWithDescription:@"Sohbet kilitlendi"];
         }]];
     }
 
+    [alert addAction:[UIAlertAction actionWithTitle:@"Kilitli sohbetleri yönet" style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) {
+        [self presentManager];
+    }]];
     [alert addAction:[UIAlertAction actionWithTitle:@"Vazgeç" style:UIAlertActionStyleCancel handler:nil]];
+
     [topMostController() presentViewController:alert animated:YES completion:nil];
 }
 
@@ -575,39 +615,71 @@ static void SCICollectTopLabels(UIView *view, CGFloat maxY, NSMutableArray<UILab
 
 @implementation SCILockedChatsViewController
 
+// Sections: 0 = options, 1 = locked chats
 - (void)viewDidLoad {
     [super viewDidLoad];
 
     self.title = @"Kilitli sohbetler";
     self.items = [[SCILockedChats entries] mutableCopy];
-
-    [self updateBackground];
 }
 
-- (void)updateBackground {
-    if (self.items.count > 0) {
-        self.tableView.backgroundView = nil;
-        return;
-    }
-
-    UILabel *empty = [[UILabel alloc] init];
-    empty.text = @"Kilitli sohbet yok.\nBir sohbetin içinde sağ üstteki kilit düğmesine dokun.";
-    empty.numberOfLines = 0;
-    empty.textAlignment = NSTextAlignmentCenter;
-    empty.textColor = [UIColor secondaryLabelColor];
-    empty.font = [UIFont systemFontOfSize:15];
-    self.tableView.backgroundView = empty;
+- (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
+    return 2;
 }
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
-    return self.items.count;
+    if (section == 0) return 3;
+    return MAX((NSInteger)self.items.count, 1);
+}
+
+- (NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section {
+    return section == 1 ? @"Sohbetler" : nil;
+}
+
+- (NSString *)tableView:(UITableView *)tableView titleForFooterInSection:(NSInteger)section {
+    if (section == 1) {
+        return self.items.count > 0 ? @"Kilidi kaldırmak için satırı sola kaydır." : @"Kilitli sohbet yok. Bir sohbetin içinde üç parmağınla yaklaşık bir saniye basılı tut.";
+    }
+    return nil;
+}
+
+- (void)switchChanged:(UISwitch *)sender {
+    NSString *key = sender.tag == 0 ? @"chat_lock" : @"chat_lock_hide_rows";
+    [[NSUserDefaults standardUserDefaults] setBool:sender.isOn forKey:key];
+
+    if (sender.tag == 1) {
+        [SCILockedChats reloadInbox];
+    }
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
-    UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:@"locked"];
-    if (!cell) {
-        cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleSubtitle reuseIdentifier:@"locked"];
-        cell.selectionStyle = UITableViewCellSelectionStyleNone;
+    if (indexPath.section == 0) {
+        UITableViewCell *cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:nil];
+
+        if (indexPath.row < 2) {
+            cell.textLabel.text = indexPath.row == 0 ? @"Sohbet kilidi açık" : @"Satırları listeden gizle";
+            cell.selectionStyle = UITableViewCellSelectionStyleNone;
+
+            UISwitch *toggle = [[UISwitch alloc] init];
+            toggle.tag = indexPath.row;
+            toggle.on = [SCIUtils getBoolPref:(indexPath.row == 0 ? @"chat_lock" : @"chat_lock_hide_rows")];
+            [toggle addTarget:self action:@selector(switchChanged:) forControlEvents:UIControlEventValueChanged];
+            cell.accessoryView = toggle;
+        }
+        else {
+            cell.textLabel.text = @"Instagram'dan çıkana kadar göster";
+            cell.textLabel.textColor = self.view.tintColor;
+        }
+        return cell;
+    }
+
+    UITableViewCell *cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleSubtitle reuseIdentifier:nil];
+    cell.selectionStyle = UITableViewCellSelectionStyleNone;
+
+    if (self.items.count == 0) {
+        cell.textLabel.text = @"—";
+        cell.textLabel.textColor = [UIColor secondaryLabelColor];
+        return cell;
     }
 
     NSDictionary *entry = self.items[indexPath.row];
@@ -621,19 +693,33 @@ static void SCICollectTopLabels(UIView *view, CGFloat maxY, NSMutableArray<UILab
     return cell;
 }
 
+- (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
+    [tableView deselectRowAtIndexPath:indexPath animated:YES];
+
+    if (indexPath.section == 0 && indexPath.row == 2) {
+        [SCILockedChats revealForThisSession];
+    }
+}
+
+- (BOOL)tableView:(UITableView *)tableView canEditRowAtIndexPath:(NSIndexPath *)indexPath {
+    return indexPath.section == 1 && self.items.count > 0;
+}
+
 - (void)tableView:(UITableView *)tableView commitEditingStyle:(UITableViewCellEditingStyle)editingStyle forRowAtIndexPath:(NSIndexPath *)indexPath {
-    if (editingStyle != UITableViewCellEditingStyleDelete) return;
+    if (editingStyle != UITableViewCellEditingStyleDelete || indexPath.section != 1) return;
 
     NSDictionary *entry = self.items[indexPath.row];
     [SCILockedChats removeIdentifier:entry[@"id"]];
 
     [self.items removeObjectAtIndex:indexPath.row];
-    [tableView deleteRowsAtIndexPaths:@[indexPath] withRowAnimation:UITableViewRowAnimationAutomatic];
-    [self updateBackground];
-}
 
-- (NSString *)tableView:(UITableView *)tableView titleForFooterInSection:(NSInteger)section {
-    return self.items.count > 0 ? @"Kilidi kaldırmak için satırı sola kaydır." : nil;
+    if (self.items.count == 0) {
+        // The empty placeholder row takes its place
+        [tableView reloadSections:[NSIndexSet indexSetWithIndex:1] withRowAnimation:UITableViewRowAnimationAutomatic];
+    }
+    else {
+        [tableView deleteRowsAtIndexPaths:@[indexPath] withRowAnimation:UITableViewRowAnimationAutomatic];
+    }
 }
 
 @end
