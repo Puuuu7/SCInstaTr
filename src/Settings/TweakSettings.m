@@ -1,4 +1,10 @@
 #import "TweakSettings.h"
+#import "../Features/Vault/SCIVault.h"
+#import "../Features/Reels/SCIReelsUsage.h"
+#import "../Features/StoriesAndMessages/SCIDeletedLog.h"
+#import "SCISettingsBackup.h"
+#import "SCIStorageInfo.h"
+#import "../Features/General/SCIFakeLocation.h"
 
 @implementation SCITweakSettings
 
@@ -18,60 +24,60 @@
         @{
             @"header": @"",
             @"rows": @[
-                [SCISetting linkCellWithTitle:@"Donate" subtitle:@"Consider donating to support this tweak's development!" icon:[SCISymbol symbolWithName:@"heart.circle.fill" color:[UIColor systemPinkColor] size:20.0] url:@"https://ko-fi.com/SoCuul"]
+                [SCISetting linkCellWithTitle:@"Bağış yap" subtitle:@"Bu eklentinin geliştirilmesini desteklemek için bağış yapabilirsin!" icon:[SCISymbol symbolWithName:@"heart.circle.fill" color:[UIColor systemPinkColor] size:20.0] url:@"https://ko-fi.com/SoCuul"]
             ]
         },
         @{
             @"header": @"",
             @"rows": @[
-                [SCISetting navigationCellWithTitle:@"General"
+                [SCISetting navigationCellWithTitle:@"Genel"
                                            subtitle:@""
                                                icon:[SCISymbol symbolWithName:@"gear"]
                                         navSections:@[@{
                                             @"header": @"",
                                             @"rows": @[
-                                                [SCISetting switchCellWithTitle:@"Hide ads" subtitle:@"Removes all ads from the Instagram app" defaultsKey:@"hide_ads"],
-                                                [SCISetting switchCellWithTitle:@"Hide Meta AI" subtitle:@"Hides the meta ai buttons/functionality within the app" defaultsKey:@"hide_meta_ai"],
-                                                [SCISetting switchCellWithTitle:@"Copy description" subtitle:@"Copy description text fields by long-pressing on them" defaultsKey:@"copy_description"],
-                                                [SCISetting switchCellWithTitle:@"Do not save recent searches" subtitle:@"Search bars will no longer save your recent searches" defaultsKey:@"no_recent_searches"],
-                                                [SCISetting switchCellWithTitle:@"Use detailed color picker" subtitle:@"Long press on the eyedropper tool in stories to customize the text color more precisely" defaultsKey:@"detailed_color_picker"],
-                                                [SCISetting switchCellWithTitle:@"Enable liquid glass buttons" subtitle:@"Enables experimental liquid glass buttons within the app" defaultsKey:@"liquid_glass_buttons" requiresRestart:YES],
-                                                [SCISetting switchCellWithTitle:@"Enable liquid glass surfaces" subtitle:@"Enables liquid glass for other elements, such as menus" defaultsKey:@"liquid_glass_surfaces" requiresRestart:YES],
-                                                [SCISetting switchCellWithTitle:@"Enable teen app icons" subtitle:@"When enabled, hold down on the Instagram logo to change the app icon" defaultsKey:@"teen_app_icons" requiresRestart:YES]
+                                                [SCISetting switchCellWithTitle:@"Reklamları gizle" subtitle:@"Instagram'daki tüm reklamları kaldırır" defaultsKey:@"hide_ads"],
+                                                [SCISetting switchCellWithTitle:@"Meta AI'ı gizle" subtitle:@"Uygulamadaki Meta AI düğmelerini ve özelliklerini gizler" defaultsKey:@"hide_meta_ai"],
+                                                [SCISetting switchCellWithTitle:@"Açıklamayı kopyala" subtitle:@"Açıklama metinlerine uzun basarak kopyalamayı sağlar" defaultsKey:@"copy_description"],
+                                                [SCISetting switchCellWithTitle:@"Son aramaları kaydetme" subtitle:@"Arama çubukları son aramalarını artık kaydetmez" defaultsKey:@"no_recent_searches"],
+                                                [SCISetting switchCellWithTitle:@"Ayrıntılı renk seçici kullan" subtitle:@"Hikâyelerde damlalık aracına uzun basarak yazı rengini daha hassas ayarla" defaultsKey:@"detailed_color_picker"],
+                                                [SCISetting switchCellWithTitle:@"Liquid glass düğmelerini etkinleştir" subtitle:@"Uygulamada deneysel liquid glass düğmelerini açar" defaultsKey:@"liquid_glass_buttons" requiresRestart:YES],
+                                                [SCISetting switchCellWithTitle:@"Liquid glass yüzeylerini etkinleştir" subtitle:@"Menüler gibi diğer öğelerde de liquid glass görünümünü açar" defaultsKey:@"liquid_glass_surfaces" requiresRestart:YES],
+                                                [SCISetting switchCellWithTitle:@"Genç uygulama simgelerini etkinleştir" subtitle:@"Açıkken Instagram logosuna basılı tutarak uygulama simgesini değiştirebilirsin" defaultsKey:@"teen_app_icons" requiresRestart:YES]
                                             ]
                                         },
                                         @{
-                                            @"header": @"Notes",
+                                            @"header": @"Notlar",
                                             @"rows": @[
-                                                [SCISetting switchCellWithTitle:@"Hide notes tray" subtitle:@"Hides the notes tray in the dm inbox" defaultsKey:@"hide_notes_tray"],
-                                                [SCISetting switchCellWithTitle:@"Hide friends map" subtitle:@"Hides the friends map icon in the notes tray" defaultsKey:@"hide_friends_map"],
-                                                [SCISetting switchCellWithTitle:@"Enable note theming" subtitle:@"Enables the ability to use the notes theme picker" defaultsKey:@"enable_notes_customization"],
-                                                [SCISetting switchCellWithTitle:@"Custom note themes" subtitle:@"Provides an option to set custom emojis and background/text colors" defaultsKey:@"custom_note_themes"],
+                                                [SCISetting switchCellWithTitle:@"Not tepsisini gizle" subtitle:@"Mesaj kutusundaki not tepsisini gizler" defaultsKey:@"hide_notes_tray"],
+                                                [SCISetting switchCellWithTitle:@"Arkadaş haritasını gizle" subtitle:@"Not tepsisindeki arkadaş haritası simgesini gizler" defaultsKey:@"hide_friends_map"],
+                                                [SCISetting switchCellWithTitle:@"Not temalarını etkinleştir" subtitle:@"Not tema seçicisini kullanmanı sağlar" defaultsKey:@"enable_notes_customization"],
+                                                [SCISetting switchCellWithTitle:@"Özel not temaları" subtitle:@"Özel emoji ile arka plan ve yazı rengi seçme imkânı verir" defaultsKey:@"custom_note_themes"],
                                             ]
                                         },
                                         @{
-                                            @"header": @"Focus/distractions",
+                                            @"header": @"Odak / dikkat dağıtıcılar",
                                             @"rows": @[
-                                                [SCISetting switchCellWithTitle:@"No suggested users" subtitle:@"Hides all suggested users for you to follow, outside your feed" defaultsKey:@"no_suggested_users"],
-                                                [SCISetting switchCellWithTitle:@"No suggested chats" subtitle:@"Hides the suggested broadcast channels in direct messages" defaultsKey:@"no_suggested_chats"],
-                                                [SCISetting switchCellWithTitle:@"Hide explore posts grid" subtitle:@"Hides the grid of suggested posts on the explore/search tab" defaultsKey:@"hide_explore_grid"],
-                                                [SCISetting switchCellWithTitle:@"Hide trending searches" subtitle:@"Hides the trending searches under the explore search bar" defaultsKey:@"hide_trending_searches"],
+                                                [SCISetting switchCellWithTitle:@"Önerilen kullanıcı yok" subtitle:@"Akışın dışında, takip etmen için önerilen tüm kullanıcıları gizler" defaultsKey:@"no_suggested_users"],
+                                                [SCISetting switchCellWithTitle:@"Önerilen sohbet yok" subtitle:@"Mesajlardaki önerilen yayın kanallarını gizler" defaultsKey:@"no_suggested_chats"],
+                                                [SCISetting switchCellWithTitle:@"Keşfet gönderi ızgarasını gizle" subtitle:@"Keşfet/arama sekmesindeki önerilen gönderi ızgarasını gizler" defaultsKey:@"hide_explore_grid"],
+                                                [SCISetting switchCellWithTitle:@"Gündemdeki aramaları gizle" subtitle:@"Keşfet arama çubuğunun altındaki gündem aramalarını gizler" defaultsKey:@"hide_trending_searches"],
                                             ]
                                         }]
                 ],
-                [SCISetting navigationCellWithTitle:@"Feed"
+                [SCISetting navigationCellWithTitle:@"Akış"
                                            subtitle:@""
                                                icon:[SCISymbol symbolWithName:@"rectangle.stack"]
                                         navSections:@[@{
                                             @"header": @"",
                                             @"rows": @[
-                                                [SCISetting switchCellWithTitle:@"Hide stories tray" subtitle:@"Hides the story tray at the top and within your feed" defaultsKey:@"hide_stories_tray"],
-                                                [SCISetting switchCellWithTitle:@"Hide entire feed" subtitle:@"Removes all content from your home feed, including posts" defaultsKey:@"hide_entire_feed"],
-                                                [SCISetting switchCellWithTitle:@"No suggested posts" subtitle:@"Removes suggested posts from your feed" defaultsKey:@"no_suggested_post"],
-                                                [SCISetting switchCellWithTitle:@"No suggested for you" subtitle:@"Hides suggested accounts for you to follow" defaultsKey:@"no_suggested_account"],
-                                                [SCISetting switchCellWithTitle:@"No suggested reels" subtitle:@"Hides suggested reels to watch" defaultsKey:@"no_suggested_reels"],
-                                                [SCISetting switchCellWithTitle:@"No suggested threads posts" subtitle:@"Hides suggested threads posts" defaultsKey:@"no_suggested_threads"],
-                                                [SCISetting switchCellWithTitle:@"Disable video autoplay" subtitle:@"Prevents videos on your feed from playing automatically" defaultsKey:@"disable_feed_autoplay"]
+                                                [SCISetting switchCellWithTitle:@"Hikâye çubuğunu gizle" subtitle:@"Üstteki ve akışındaki hikâye çubuğunu gizler" defaultsKey:@"hide_stories_tray"],
+                                                [SCISetting switchCellWithTitle:@"Tüm akışı gizle" subtitle:@"Gönderiler dahil ana akıştaki tüm içeriği kaldırır" defaultsKey:@"hide_entire_feed"],
+                                                [SCISetting switchCellWithTitle:@"Önerilen gönderi yok" subtitle:@"Akışından önerilen gönderileri kaldırır" defaultsKey:@"no_suggested_post"],
+                                                [SCISetting switchCellWithTitle:@"\"Senin için önerilen\" yok" subtitle:@"Takip etmen için önerilen hesapları gizler" defaultsKey:@"no_suggested_account"],
+                                                [SCISetting switchCellWithTitle:@"Önerilen reels yok" subtitle:@"İzlemen için önerilen reels'leri gizler" defaultsKey:@"no_suggested_reels"],
+                                                [SCISetting switchCellWithTitle:@"Önerilen Threads gönderisi yok" subtitle:@"Önerilen Threads gönderilerini gizler" defaultsKey:@"no_suggested_threads"],
+                                                [SCISetting switchCellWithTitle:@"Videoların otomatik oynamasını kapat" subtitle:@"Akıştaki videoların kendiliğinden oynamasını engeller" defaultsKey:@"disable_feed_autoplay"]
                                             ]
                                         }]
                 ],
@@ -81,112 +87,163 @@
                                         navSections:@[@{
                                             @"header": @"",
                                             @"rows": @[
-                                                [SCISetting menuCellWithTitle:@"Tap Controls" subtitle:@"Change what happens when you tap on a reel" menu:[self menus][@"reels_tap_control"]],
-                                                [SCISetting switchCellWithTitle:@"Always show progress scrubber" subtitle:@"Forces the progress bar to appear on every reel" defaultsKey:@"reels_show_scrubber"],
-                                                [SCISetting switchCellWithTitle:@"Disable auto-unmuting reels" subtitle:@"Prevents reels from unmuting when the volume/silent button is pressed" defaultsKey:@"disable_auto_unmuting_reels" requiresRestart:YES],
-                                                [SCISetting switchCellWithTitle:@"Confirm reel refresh" subtitle:@"Shows an alert when you trigger a reels refresh" defaultsKey:@"refresh_reel_confirm"],
+                                                [SCISetting menuCellWithTitle:@"Dokunma kontrolleri" subtitle:@"Bir reel'e dokunduğunda ne olacağını belirler" menu:[self menus][@"reels_tap_control"]],
+                                                [SCISetting switchCellWithTitle:@"İlerleme çubuğunu her zaman göster" subtitle:@"İlerleme çubuğunu her reel'de gösterir" defaultsKey:@"reels_show_scrubber"],
+                                                [SCISetting switchCellWithTitle:@"Reels sesinin otomatik açılmasını kapat" subtitle:@"Ses veya sessiz düğmesine basılınca reels'in sesinin açılmasını engeller" defaultsKey:@"disable_auto_unmuting_reels" requiresRestart:YES],
+                                                [SCISetting switchCellWithTitle:@"Reels yenilemeyi onayla" subtitle:@"Reels'i yenilerken onay sorar" defaultsKey:@"refresh_reel_confirm"],
                                             ]
                                         },
                                         @{
-                                            @"header": @"Hiding",
+                                            @"header": @"Gizleme",
                                             @"rows": @[
-                                                [SCISetting switchCellWithTitle:@"Hide reels header" subtitle:@"Hides the top navigation bar when watching reels" defaultsKey:@"hide_reels_header"],
-                                                [SCISetting switchCellWithTitle:@"Hide reels blend button" subtitle:@"Hides the button in DMs to open a reels blend" defaultsKey:@"hide_reels_blend"]
+                                                [SCISetting switchCellWithTitle:@"Reels başlığını gizle" subtitle:@"Reels izlerken üstteki gezinme çubuğunu gizler" defaultsKey:@"hide_reels_header"],
+                                                [SCISetting switchCellWithTitle:@"Reels Blend düğmesini gizle" subtitle:@"Mesajlardaki Reels Blend düğmesini gizler" defaultsKey:@"hide_reels_blend"]
                                             ]
                                         },
                                         @{
-                                            @"header": @"Limits",
+                                            @"header": @"Sınırlar",
                                             @"rows": @[
-                                                [SCISetting switchCellWithTitle:@"Disable scrolling reels" subtitle:@"Prevents reels from being scrolled to the next video" defaultsKey:@"disable_scrolling_reels" requiresRestart:YES],
-                                                [SCISetting switchCellWithTitle:@"Prevent doom scrolling" subtitle:@"Limits the amount of reels available to scroll at any given time, and prevents refreshing" defaultsKey:@"prevent_doom_scrolling"],
-                                                [SCISetting stepperCellWithTitle:@"Doom scrolling limit" subtitle:@"Only loads %@ %@" defaultsKey:@"doom_scrolling_reel_count" min:1 max:100 step:1 label:@"reels" singularLabel:@"reel"]
+                                                [SCISetting switchCellWithTitle:@"Reels kaydırmayı kapat" subtitle:@"Reels'in sonraki videoya kaydırılmasını engeller" defaultsKey:@"disable_scrolling_reels" requiresRestart:YES],
+                                                [SCISetting switchCellWithTitle:@"Sonsuz kaydırmayı engelle" subtitle:@"Aynı anda kaydırılabilecek reels sayısını sınırlar ve yenilemeyi engeller" defaultsKey:@"prevent_doom_scrolling"],
+                                                [SCISetting stepperCellWithTitle:@"Sonsuz kaydırma sınırı" subtitle:@"Yalnızca %@ %@ yükler" defaultsKey:@"doom_scrolling_reel_count" min:1 max:100 step:1 label:@"reel" singularLabel:@"reel"]
                                             ]
                                         }]
                 ],
-                [SCISetting navigationCellWithTitle:@"Saving"
+                [SCISetting navigationCellWithTitle:@"Kaydetme"
                                            subtitle:@""
                                                icon:[SCISymbol symbolWithName:@"tray.and.arrow.down"]
                                         navSections:@[@{
                                             @"header": @"",
                                             @"rows": @[
-                                                [SCISetting switchCellWithTitle:@"Download feed posts" subtitle:@"Long-press with finger(s) to download posts in the home tab" defaultsKey:@"dw_feed_posts"],
-                                                [SCISetting switchCellWithTitle:@"Download reels" subtitle:@"Long-press with finger(s) on a reel to download" defaultsKey:@"dw_reels"],
-                                                [SCISetting switchCellWithTitle:@"Download stories" subtitle:@"Long-press with finger(s) while viewing someone's story to download" defaultsKey:@"dw_story"],
-                                                [SCISetting switchCellWithTitle:@"Save profile picture" subtitle:@"On someone's profile, click their profile picture to enlarge it, then hold to download" defaultsKey:@"save_profile"]
+                                                [SCISetting switchCellWithTitle:@"Akış gönderilerini indir" subtitle:@"Ana sekmedeki gönderilere parmaklarınla uzun basarak indir" defaultsKey:@"dw_feed_posts"],
+                                                [SCISetting switchCellWithTitle:@"Reels indir" subtitle:@"Bir reel'e parmaklarınla uzun basarak indir" defaultsKey:@"dw_reels"],
+                                                [SCISetting switchCellWithTitle:@"Hikâyeleri indir" subtitle:@"Birinin hikâyesini izlerken parmaklarınla uzun basarak indir" defaultsKey:@"dw_story"],
+                                                [SCISetting switchCellWithTitle:@"Profil fotoğrafını kaydet" subtitle:@"Profilde fotoğrafa dokunup büyüt, sonra basılı tutarak indir" defaultsKey:@"save_profile"]
                                             ]
                                         },
                                         @{
-                                            @"header": @"Customize gestures",
+                                            @"header": @"Hareketleri özelleştir",
                                             @"rows": @[
-                                                [SCISetting stepperCellWithTitle:@"Finger count for long-press" subtitle:@"Downloads with %@ %@" defaultsKey:@"dw_finger_count" min:1 max:5 step:1 label:@"fingers" singularLabel:@"finger"],
-                                                [SCISetting stepperCellWithTitle:@"Long-press hold time" subtitle:@"Press finger(s) for %@ %@" defaultsKey:@"dw_finger_duration" min:0 max:10 step:0.25 label:@"sec" singularLabel:@"sec"]
+                                                [SCISetting stepperCellWithTitle:@"Uzun basma parmak sayısı" subtitle:@"%@ %@ ile indirir" defaultsKey:@"dw_finger_count" min:1 max:5 step:1 label:@"parmak" singularLabel:@"parmak"],
+                                                [SCISetting stepperCellWithTitle:@"Uzun basma süresi" subtitle:@"Parmaklarını %@ %@ basılı tut" defaultsKey:@"dw_finger_duration" min:0 max:10 step:0.25 label:@"sn" singularLabel:@"sn"]
                                             ]
                                         }]
                 ],
-                [SCISetting navigationCellWithTitle:@"Stories and messages"
+                [SCISetting navigationCellWithTitle:@"Hikâyeler ve mesajlar"
                                            subtitle:@""
                                                icon:[SCISymbol symbolWithName:@"rectangle.portrait.on.rectangle.portrait.angled"]
                                         navSections:@[@{
-                                            @"header": @"Messages",
+                                            @"header": @"Mesajlar",
                                             @"rows": @[
-                                                [SCISetting switchCellWithTitle:@"Keep deleted messages" subtitle:@"Saves deleted messages in chat conversations" defaultsKey:@"keep_deleted_message"],
-                                                [SCISetting switchCellWithTitle:@"Manually mark messages as seen" subtitle:@"Adds a button to DM threads, which will mark messages as seen" defaultsKey:@"remove_lastseen"],
-                                                [SCISetting switchCellWithTitle:@"Disable typing status" subtitle:@"Prevents the typing indicator from being shown to others when you're typing in DMs" defaultsKey:@"disable_typing_status"],
+                                                [SCISetting switchCellWithTitle:@"Silinen mesajları koru" subtitle:@"Sohbetlerde silinen mesajları ekranda tutar" defaultsKey:@"keep_deleted_message"],
+                                                [SCISetting switchCellWithTitle:@"Mesajları elle görüldü yap" subtitle:@"Sohbetlere, mesajları görüldü olarak işaretleyen bir düğme ekler" defaultsKey:@"remove_lastseen"],
+                                                [SCISetting switchCellWithTitle:@"Yazıyor göstergesini kapat" subtitle:@"Mesaj yazarken karşı tarafa \"yazıyor\" göstergesinin gitmesini engeller" defaultsKey:@"disable_typing_status"],
                                             ]
                                         },
                                         @{
-                                            @"header": @"Visual messages & stories",
+                                            @"header": @"Görsel mesajlar ve hikâyeler",
                                             @"rows": @[
-                                                [SCISetting switchCellWithTitle:@"Unlimited replay of visual messages" subtitle:@"Replays direct visual messages normal/once stories unlimited times (toggle with image check icon)" defaultsKey:@"unlimited_replay"],
-                                                [SCISetting switchCellWithTitle:@"Disable view-once limitations" subtitle:@"Makes view-once messages behave like normal visual messages (loopable/pauseable)" defaultsKey:@"disable_view_once_limitations"],
-                                                [SCISetting switchCellWithTitle:@"Disable screenshot detection" subtitle:@"Removes the screenshot-prevention features for visual messages in DMs" defaultsKey:@"remove_screenshot_alert"],
-                                                [SCISetting switchCellWithTitle:@"Disable story seen receipt" subtitle:@"Hides the notification for others when you view their story" defaultsKey:@"no_seen_receipt"],
-                                                [SCISetting switchCellWithTitle:@"Disable instants creation" subtitle:@"Hides the functionality to create/send instants" defaultsKey:@"disable_instants_creation" requiresRestart:YES]
+                                                [SCISetting switchCellWithTitle:@"Görsel mesajları sınırsız tekrar oynat" subtitle:@"Görsel mesajları ve tek seferlik hikâyeleri sınırsız kez oynatır (resim-onay simgesiyle aç/kapat)" defaultsKey:@"unlimited_replay"],
+                                                [SCISetting switchCellWithTitle:@"Tek seferlik görüntüleme sınırını kaldır" subtitle:@"Tek seferlik mesajları normal görsel mesaj gibi yapar (döngü ve duraklatma)" defaultsKey:@"disable_view_once_limitations"],
+                                                [SCISetting switchCellWithTitle:@"Ekran görüntüsü algılamayı kapat" subtitle:@"Mesajlardaki görsel mesajlar için ekran görüntüsü engelini kaldırır" defaultsKey:@"remove_screenshot_alert"],
+                                                [SCISetting switchCellWithTitle:@"Hikâye görüldü bilgisini kapat" subtitle:@"Birinin hikâyesine baktığında ona bildirim gitmesini engeller" defaultsKey:@"no_seen_receipt"],
+                                                [SCISetting switchCellWithTitle:@"Instants oluşturmayı kapat" subtitle:@"Instants oluşturma ve gönderme özelliğini gizler" defaultsKey:@"disable_instants_creation" requiresRestart:YES]
                                             ]
                                         }]
                 ],
-                [SCISetting navigationCellWithTitle:@"Navigation"
+                [SCISetting navigationCellWithTitle:@"Gezinme"
                                            subtitle:@""
                                                icon:[SCISymbol symbolWithName:@"hand.draw.fill"]
                                         navSections:@[@{
                                             @"header": @"",
                                             @"rows": @[
-                                                [SCISetting menuCellWithTitle:@"Icon order" subtitle:@"The order of the icons on the bottom navigation bar" menu:[self menus][@"nav_icon_ordering"]],
-                                                [SCISetting menuCellWithTitle:@"Swipe between tabs" subtitle:@"Lets you swipe to switch between navigation bar tabs" menu:[self menus][@"swipe_nav_tabs"]],
+                                                [SCISetting menuCellWithTitle:@"Simge sırası" subtitle:@"Alt gezinme çubuğundaki simgelerin sırası" menu:[self menus][@"nav_icon_ordering"]],
+                                                [SCISetting menuCellWithTitle:@"Sekmeler arası kaydırma" subtitle:@"Sekmeler arasında kaydırarak geçmeni sağlar" menu:[self menus][@"swipe_nav_tabs"]],
                                             ]
                                         },
                                         @{
-                                            @"header": @"Hiding tabs",
+                                            @"header": @"Sekmeleri gizleme",
                                             @"rows": @[
-                                                [SCISetting switchCellWithTitle:@"Hide feed tab" subtitle:@"Hides the feed/home tab on the bottom navigation bar" defaultsKey:@"hide_feed_tab" requiresRestart:YES],
-                                                [SCISetting switchCellWithTitle:@"Hide explore tab" subtitle:@"Hides the explore/search tab on the bottom navigation bar" defaultsKey:@"hide_explore_tab" requiresRestart:YES],
-                                                [SCISetting switchCellWithTitle:@"Hide reels tab" subtitle:@"Hides the reels tab on the bottom navigation bar" defaultsKey:@"hide_reels_tab" requiresRestart:YES],
-                                                [SCISetting switchCellWithTitle:@"Hide create tab" subtitle:@"Hides the create tab on the bottom navigation bar" defaultsKey:@"hide_create_tab" requiresRestart:YES]
+                                                [SCISetting switchCellWithTitle:@"Akış sekmesini gizle" subtitle:@"Alt çubuktaki ana sayfa sekmesini gizler" defaultsKey:@"hide_feed_tab" requiresRestart:YES],
+                                                [SCISetting switchCellWithTitle:@"Keşfet sekmesini gizle" subtitle:@"Alt çubuktaki keşfet/arama sekmesini gizler" defaultsKey:@"hide_explore_tab" requiresRestart:YES],
+                                                [SCISetting switchCellWithTitle:@"Reels sekmesini gizle" subtitle:@"Alt çubuktaki reels sekmesini gizler" defaultsKey:@"hide_reels_tab" requiresRestart:YES],
+                                                [SCISetting switchCellWithTitle:@"Oluştur sekmesini gizle" subtitle:@"Alt çubuktaki oluştur sekmesini gizler" defaultsKey:@"hide_create_tab" requiresRestart:YES]
                                             ]
                                         }]
                 ],
-                [SCISetting navigationCellWithTitle:@"Confirm actions"
+                [SCISetting navigationCellWithTitle:@"İşlem onayları"
                                            subtitle:@""
                                                icon:[SCISymbol symbolWithName:@"checkmark"]
                                         navSections:@[@{
                                             @"header": @"",
                                             @"rows": @[
-                                                [SCISetting switchCellWithTitle:@"Confirm like: Posts/Stories" subtitle:@"Shows an alert when you click the like button on posts or stories to confirm the like" defaultsKey:@"like_confirm"],
-                                                [SCISetting switchCellWithTitle:@"Confirm like: Reels" subtitle:@"Shows an alert when you click the like button on reels to confirm the like" defaultsKey:@"like_confirm_reels"]
+                                                [SCISetting switchCellWithTitle:@"Beğeniyi onayla: Gönderi/Hikâye" subtitle:@"Gönderi veya hikâyede beğen düğmesine basınca onay sorar" defaultsKey:@"like_confirm"],
+                                                [SCISetting switchCellWithTitle:@"Beğeniyi onayla: Reels" subtitle:@"Reels'te beğen düğmesine basınca onay sorar" defaultsKey:@"like_confirm_reels"]
                                             ]
                                         },
                                         @{
                                             @"header": @"",
                                             @"rows": @[
-                                                [SCISetting switchCellWithTitle:@"Confirm follow" subtitle:@"Shows an alert when you click the follow button to confirm the follow" defaultsKey:@"follow_confirm"],
-                                                [SCISetting switchCellWithTitle:@"Confirm repost" subtitle:@"Shows an alert when you click the repost button to confirm before resposting" defaultsKey:@"repost_confirm"],
-                                                [SCISetting switchCellWithTitle:@"Confirm call" subtitle:@"Shows an alert when you click the audio/video call button to confirm before calling" defaultsKey:@"call_confirm"],
-                                                [SCISetting switchCellWithTitle:@"Confirm voice messages" subtitle:@"Shows an alert to confirm before sending a voice message" defaultsKey:@"voice_message_confirm"],
-                                                [SCISetting switchCellWithTitle:@"Confirm follow requests" subtitle:@"Shows an alert when you accept/decline a follow request" defaultsKey:@"follow_request_confirm"],
-                                                [SCISetting switchCellWithTitle:@"Confirm shh mode" subtitle:@"Shows an alert to confirm before toggling disappearing messages" defaultsKey:@"shh_mode_confirm"],
-                                                [SCISetting switchCellWithTitle:@"Confirm posting comment" subtitle:@"Shows an alert when you click the post comment button to confirm" defaultsKey:@"post_comment_confirm"],
-                                                [SCISetting switchCellWithTitle:@"Confirm changing theme" subtitle:@"Shows an alert when you change a chat theme to confirm" defaultsKey:@"change_direct_theme_confirm"],
-                                                [SCISetting switchCellWithTitle:@"Confirm sticker interaction" subtitle:@"Shows an alert when you click a sticker on someone's story to confirm the action" defaultsKey:@"sticker_interact_confirm"]
+                                                [SCISetting switchCellWithTitle:@"Takibi onayla" subtitle:@"Takip et düğmesine basınca onay sorar" defaultsKey:@"follow_confirm"],
+                                                [SCISetting switchCellWithTitle:@"Yeniden paylaşımı onayla" subtitle:@"Yeniden paylaş düğmesine basınca onay sorar" defaultsKey:@"repost_confirm"],
+                                                [SCISetting switchCellWithTitle:@"Aramayı onayla" subtitle:@"Sesli/görüntülü arama düğmesine basınca onay sorar" defaultsKey:@"call_confirm"],
+                                                [SCISetting switchCellWithTitle:@"Sesli mesajı onayla" subtitle:@"Sesli mesaj göndermeden önce onay sorar" defaultsKey:@"voice_message_confirm"],
+                                                [SCISetting switchCellWithTitle:@"Takip isteklerini onayla" subtitle:@"Takip isteğini kabul veya reddederken onay sorar" defaultsKey:@"follow_request_confirm"],
+                                                [SCISetting switchCellWithTitle:@"Sessiz mod (shh) onayı" subtitle:@"Kaybolan mesajları açıp kapatmadan önce onay sorar" defaultsKey:@"shh_mode_confirm"],
+                                                [SCISetting switchCellWithTitle:@"Yorum göndermeyi onayla" subtitle:@"Yorum gönder düğmesine basınca onay sorar" defaultsKey:@"post_comment_confirm"],
+                                                [SCISetting switchCellWithTitle:@"Tema değişimini onayla" subtitle:@"Sohbet temasını değiştirirken onay sorar" defaultsKey:@"change_direct_theme_confirm"],
+                                                [SCISetting switchCellWithTitle:@"Çıkartma etkileşimini onayla" subtitle:@"Birinin hikâyesindeki çıkartmaya dokununca onay sorar" defaultsKey:@"sticker_interact_confirm"]
+                                            ]
+                                        }]
+                ],
+                [SCISetting navigationCellWithTitle:@"Kasa, sınırlar ve yedek"
+                                           subtitle:@""
+                                               icon:[SCISymbol symbolWithName:@"lock.shield"]
+                                        navSections:@[@{
+                                            @"header": @"Medya kasası",
+                                            @"rows": @[
+                                                [SCISetting switchCellWithTitle:@"İndirilenleri kasaya kaydet" subtitle:@"Uzun basarak indirilenler paylaşım menüsü yerine özel kasaya gider" defaultsKey:@"vault_save_downloads"],
+                                                [SCISetting switchCellWithTitle:@"Face ID / şifre iste" subtitle:@"Kasayı açmadan önce kilit açma ister" defaultsKey:@"vault_require_auth"],
+                                                [SCISetting buttonCellWithTitle:@"Kasayı aç" subtitle:@"" icon:[SCISymbol symbolWithName:@"lock.open"] action:^(void) { [SCIVault openFromCurrentController]; }]
+                                            ],
+                                            @"footer": @"Dosyalar Instagram'ın kendi uygulama depolamasında tutulur. Instagram'ı silip yeniden kurarsan kasa da silinir; saklamak istediklerini dışa aktar."
+                                        },
+                                        @{
+                                            @"header": @"Reels süre sınırı",
+                                            @"rows": @[
+                                                [SCISetting switchCellWithTitle:@"Günlük Reels sınırı" subtitle:@"Bugün yeterince Reels izlediğinde engelleyici bir ekran gösterir" defaultsKey:@"reels_time_limit"],
+                                                [SCISetting stepperCellWithTitle:@"Günlük sınır" subtitle:@"Günde %@ %@" defaultsKey:@"reels_time_limit_minutes" min:5 max:240 step:5 label:@"dakika" singularLabel:@"dakika"],
+                                                [SCISetting buttonCellWithTitle:@"Kullanımı gör" subtitle:@"Bugün ve son 7 gün" icon:[SCISymbol symbolWithName:@"chart.bar"] action:^(void) { [SCIReelsUsage presentSummaryAlert]; }]
+                                            ],
+                                            @"footer": @"Yalnızca ana Reels sekmesinde geçen süre ve yalnızca Instagram açıkken sayılır."
+                                        },
+                                        @{
+                                            @"header": @"Silinen mesajlar",
+                                            @"rows": @[
+                                                [SCISetting switchCellWithTitle:@"Silinen mesajları günlüğe kaydet" subtitle:@"Geri alınan mesajların metnini yerel bir listede tutar" defaultsKey:@"deleted_msg_log"],
+                                                [SCISetting navigationCellWithTitle:@"Silinen mesaj günlüğü" subtitle:@"" icon:[SCISymbol symbolWithName:@"text.bubble"] viewController:[SCIDeletedLogViewController new]]
+                                            ],
+                                            @"footer": @"Yalnızca Instagram açıkken gelen düz metin mesajlar kurtarılabilir. Günlük sadece bu cihazda saklanır."
+                                        },
+                                        @{
+                                            @"header": @"Yedek",
+                                            @"rows": @[
+                                                [SCISetting buttonCellWithTitle:@"Ayarları dışa aktar" subtitle:@"Tüm SCInsta ayarlarını dosya olarak kaydet" icon:[SCISymbol symbolWithName:@"square.and.arrow.up"] action:^(void) { [SCISettingsBackup exportSettings]; }],
+                                                [SCISetting buttonCellWithTitle:@"Ayarları içe aktar" subtitle:@"Ayarları yedek dosyasından geri yükle" icon:[SCISymbol symbolWithName:@"square.and.arrow.down"] action:^(void) { [SCISettingsBackup importSettings]; }]
+                                            ]
+                                        },
+                                        @{
+                                            @"header": @"Sahte konum",
+                                            @"rows": @[
+                                                [SCISetting switchCellWithTitle:@"Sahte konumu kullan" subtitle:@"Instagram'a gerçek konumun yerine seçtiğin koordinatları verir" defaultsKey:@"fake_location"],
+                                                [SCISetting buttonCellWithTitle:@"Koordinatları ayarla" subtitle:@"Enlem ve boylam gir" icon:[SCISymbol symbolWithName:@"location"] action:^(void) { [SCIFakeLocation presentEditor]; }]
+                                            ],
+                                            @"footer": @"Yalnızca Instagram'ın gördüğü konum değişir. Konum etiketi ve yakındaki yerler bu koordinatlara göre çalışır."
+                                        },
+                                        @{
+                                            @"header": @"Depolama",
+                                            @"rows": @[
+                                                [SCISetting buttonCellWithTitle:@"Depolama kullanımı" subtitle:@"Kasa, günlük ve önbellek boyutları" icon:[SCISymbol symbolWithName:@"internaldrive"] action:^(void) { [SCIStorageInfo presentSummaryAlert]; }]
                                             ]
                                         }]
                 ]
@@ -210,23 +267,23 @@
                 //                         }
                 //                         ]
                 // ],
-                [SCISetting navigationCellWithTitle:@"Debug"
+                [SCISetting navigationCellWithTitle:@"Hata ayıklama"
                                            subtitle:@""
                                                icon:[SCISymbol symbolWithName:@"ladybug"]
                                         navSections:@[@{
                                             @"header": @"FLEX",
                                             @"rows": @[
-                                                [SCISetting switchCellWithTitle:@"Enable FLEX gesture" subtitle:@"Allows you to hold 5 fingers on the screen to open the FLEX explorer" defaultsKey:@"flex_instagram"],
-                                                [SCISetting switchCellWithTitle:@"Open FLEX on app launch" subtitle:@"Automatically opens the FLEX explorer when the app launches" defaultsKey:@"flex_app_launch"],
-                                                [SCISetting switchCellWithTitle:@"Open FLEX on app focus" subtitle:@"Automatically opens the FLEX explorer when the app is focused" defaultsKey:@"flex_app_start"]
+                                                [SCISetting switchCellWithTitle:@"FLEX hareketini etkinleştir" subtitle:@"Ekranda 5 parmakla basılı tutarak FLEX gezginini açar" defaultsKey:@"flex_instagram"],
+                                                [SCISetting switchCellWithTitle:@"Uygulama açılırken FLEX'i aç" subtitle:@"Uygulama açılırken FLEX gezginini otomatik açar" defaultsKey:@"flex_app_launch"],
+                                                [SCISetting switchCellWithTitle:@"Uygulama öne gelince FLEX'i aç" subtitle:@"Uygulama öne gelince FLEX gezginini otomatik açar" defaultsKey:@"flex_app_start"]
                                             ]
                                         },
                                         @{
                                             @"header": @"SCInsta",
                                             @"rows": @[
-                                                [SCISetting switchCellWithTitle:@"Enable tweak settings quick-access" subtitle:@"Allows you to hold on the home tab to open the SCInsta settings" defaultsKey:@"settings_shortcut" requiresRestart:YES],
-                                                [SCISetting switchCellWithTitle:@"Show tweak settings on app launch" subtitle:@"Automatically opens the SCInsta settings when the app launches" defaultsKey:@"tweak_settings_app_launch"],
-                                                [SCISetting buttonCellWithTitle:@"Reset onboarding completion state"
+                                                [SCISetting switchCellWithTitle:@"Ayarlara hızlı erişimi etkinleştir" subtitle:@"Ana sayfa sekmesine basılı tutarak SCInsta ayarlarını açar" defaultsKey:@"settings_shortcut" requiresRestart:YES],
+                                                [SCISetting switchCellWithTitle:@"Uygulama açılırken ayarları göster" subtitle:@"Uygulama açılırken SCInsta ayarlarını otomatik açar" defaultsKey:@"tweak_settings_app_launch"],
+                                                [SCISetting buttonCellWithTitle:@"Karşılama durumunu sıfırla"
                                                                            subtitle:@""
                                                                                icon:nil
                                                                              action:^(void) { [[NSUserDefaults standardUserDefaults] removeObjectForKey:@"SCInstaFirstRun"]; [SCIUtils showRestartConfirmation];}
@@ -236,7 +293,7 @@
                                         @{
                                             @"header": @"Instagram",
                                             @"rows": @[
-                                                [SCISetting switchCellWithTitle:@"Disable safe mode" subtitle:@"Makes Instagram not reset settings after subsequent crashes (at your own risk)" defaultsKey:@"disable_safe_mode"]
+                                                [SCISetting switchCellWithTitle:@"Güvenli modu kapat" subtitle:@"Art arda çökmelerden sonra Instagram'ın ayarları sıfırlamasını engeller (riski sana ait)" defaultsKey:@"disable_safe_mode"]
                                             ]
                                         },
                                         @{
@@ -270,10 +327,10 @@
             ]
         },
         @{
-            @"header": @"Credits",
+            @"header": @"Emeği geçenler",
             @"rows": @[
-                [SCISetting linkCellWithTitle:@"Developer" subtitle:@"SoCuul" imageUrl:@"https://i.imgur.com/c9CbytZ.png" url:@"https://socuul.dev"],
-                [SCISetting linkCellWithTitle:@"View Repo" subtitle:@"View the tweak's source code on GitHub" imageUrl:@"https://i.imgur.com/BBUNzeP.png" url:@"https://github.com/SoCuul/SCInsta"]
+                [SCISetting linkCellWithTitle:@"Geliştirici" subtitle:@"SoCuul" imageUrl:@"https://i.imgur.com/c9CbytZ.png" url:@"https://socuul.dev"],
+                [SCISetting linkCellWithTitle:@"Kaynak kodu" subtitle:@"Eklentinin kaynak kodunu GitHub'da görüntüle" imageUrl:@"https://i.imgur.com/BBUNzeP.png" url:@"https://github.com/SoCuul/SCInsta"]
             ],
             @"footer": [NSString stringWithFormat:@"SCInsta %@\n\nInstagram v%@", SCIVersionString, [SCIUtils IGVersionString]]
         }
@@ -288,7 +345,7 @@
 ///
 
 + (NSString *)title {
-    return @"SCInsta Settings";
+    return @"SCInsta Ayarları";
 }
 
 
@@ -311,7 +368,7 @@
 + (NSDictionary *)menus {
     return @{
         @"reels_tap_control": [UIMenu menuWithChildren:@[
-            [UICommand commandWithTitle:@"Default"
+            [UICommand commandWithTitle:@"Varsayılan"
                                     image:nil
                                     action:@selector(menuChanged:)
                             propertyList:@{
@@ -325,7 +382,7 @@
                         identifier:nil
                             options:UIMenuOptionsDisplayInline
                             children:@[
-                                [UICommand commandWithTitle:@"Pause/Play"
+                                [UICommand commandWithTitle:@"Duraklat/Oynat"
                                                         image:nil
                                                         action:@selector(menuChanged:)
                                                 propertyList:@{
@@ -334,7 +391,7 @@
                                                     @"requiresRestart": @YES
                                                 }
                                 ],
-                                [UICommand commandWithTitle:@"Mute/Unmute"
+                                [UICommand commandWithTitle:@"Sessize al/Sesi aç"
                                                         image:nil
                                                         action:@selector(menuChanged:)
                                                 propertyList:@{
@@ -348,7 +405,7 @@
         ]],
 
         @"nav_icon_ordering": [UIMenu menuWithChildren:@[
-            [UICommand commandWithTitle:@"Default"
+            [UICommand commandWithTitle:@"Varsayılan"
                                     image:nil
                                     action:@selector(menuChanged:)
                             propertyList:@{
@@ -362,7 +419,7 @@
                         identifier:nil
                             options:UIMenuOptionsDisplayInline
                             children:@[
-                                [UICommand commandWithTitle:@"Classic"
+                                [UICommand commandWithTitle:@"Klasik"
                                                         image:nil
                                                         action:@selector(menuChanged:)
                                                 propertyList:@{
@@ -371,7 +428,7 @@
                                                     @"requiresRestart": @YES
                                                 }
                                 ],
-                                [UICommand commandWithTitle:@"Standard"
+                                [UICommand commandWithTitle:@"Standart"
                                                         image:nil
                                                         action:@selector(menuChanged:)
                                                 propertyList:@{
@@ -380,7 +437,7 @@
                                                     @"requiresRestart": @YES
                                                 }
                                 ],
-                                [UICommand commandWithTitle:@"Alternate"
+                                [UICommand commandWithTitle:@"Alternatif"
                                                         image:nil
                                                         action:@selector(menuChanged:)
                                                 propertyList:@{
@@ -393,7 +450,7 @@
             ]
         ]],
         @"swipe_nav_tabs": [UIMenu menuWithChildren:@[
-            [UICommand commandWithTitle:@"Default"
+            [UICommand commandWithTitle:@"Varsayılan"
                                     image:nil
                                     action:@selector(menuChanged:)
                             propertyList:@{
@@ -407,7 +464,7 @@
                         identifier:nil
                             options:UIMenuOptionsDisplayInline
                             children:@[
-                                [UICommand commandWithTitle:@"Enabled"
+                                [UICommand commandWithTitle:@"Açık"
                                                         image:nil
                                                         action:@selector(menuChanged:)
                                                 propertyList:@{
@@ -416,7 +473,7 @@
                                                     @"requiresRestart": @YES
                                                 }
                                 ],
-                                [UICommand commandWithTitle:@"Disabled"
+                                [UICommand commandWithTitle:@"Kapalı"
                                                         image:nil
                                                         action:@selector(menuChanged:)
                                                 propertyList:@{
@@ -453,7 +510,7 @@
                                 ]
                             ]
             ],
-            [UICommand commandWithTitle:@"Requires restart"
+            [UICommand commandWithTitle:@"Yeniden başlatma gerekir"
                                   image:nil
                                  action:@selector(menuChanged:)
                            propertyList:@{

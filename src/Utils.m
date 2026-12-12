@@ -1,5 +1,29 @@
 #import "Utils.h"
 
+// Turkish texts for messages that are shown through SCIUtils but written in English at the call site
+static NSString *SCILocalized(NSString *text) {
+    if (!text) return nil;
+
+    static NSDictionary<NSString *, NSString *> *table;
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
+        table = @{
+            @"Could not extract photo url from post": @"Gönderiden fotoğraf adresi alınamadı",
+            @"Could not extract video url from post": @"Gönderiden video adresi alınamadı",
+            @"Could not extract photo url from reel": @"Reel'den fotoğraf adresi alınamadı",
+            @"Could not extract video url from reel": @"Reel'den video adresi alınamadı",
+            @"Could not extract photo url from story": @"Hikâyeden fotoğraf adresi alınamadı",
+            @"Could not extract video url from story": @"Hikâyeden video adresi alınamadı",
+            @"Marked messages as seen": @"Mesajlar görüldü olarak işaretlendi",
+            @"Visual messages can be replayed without expiring": @"Görsel mesajlar süresi dolmadan tekrar oynatılabilir",
+            @"Visual messages will now expire after viewing": @"Görsel mesajlar artık görüntülendikten sonra sona erecek",
+            @"Refresh Reels": @"Reels'i yenile"
+        };
+    });
+
+    return table[text] ?: text;
+}
+
 @implementation SCIUtils
 
 + (BOOL)getBoolPref:(NSString *)key {
@@ -116,11 +140,22 @@
 }
 + (JGProgressHUD *)showErrorHUDWithDescription:(NSString *)errorDesc dismissAfterDelay:(CGFloat)dismissDelay {
     JGProgressHUD *hud = [[JGProgressHUD alloc] init];
-    hud.textLabel.text = errorDesc;
+    hud.textLabel.text = SCILocalized(errorDesc);
     hud.indicatorView = [[JGProgressHUDErrorIndicatorView alloc] init];
 
     [hud showInView:topMostController().view];
     [hud dismissAfterDelay:4.0];
+
+    return hud;
+}
+
++ (JGProgressHUD *)showSuccessHUDWithDescription:(NSString *)description {
+    JGProgressHUD *hud = [[JGProgressHUD alloc] init];
+    hud.textLabel.text = SCILocalized(description);
+    hud.indicatorView = [[JGProgressHUDSuccessIndicatorView alloc] init];
+
+    [hud showInView:topMostController().view];
+    [hud dismissAfterDelay:2.0];
 
     return hud;
 }
@@ -212,22 +247,22 @@
 
 // Alerts
 + (BOOL)showConfirmation:(void(^)(void))okHandler title:(NSString *)title {
-    UIAlertController* alert = [UIAlertController alertControllerWithTitle:title message:@"Are you sure?" preferredStyle:UIAlertControllerStyleAlert];
-    [alert addAction:[UIAlertAction actionWithTitle:@"Yes" style:UIAlertActionStyleDefault handler:^(UIAlertAction * _Nonnull action) {
+    UIAlertController* alert = [UIAlertController alertControllerWithTitle:SCILocalized(title) message:@"Emin misin?" preferredStyle:UIAlertControllerStyleAlert];
+    [alert addAction:[UIAlertAction actionWithTitle:@"Evet" style:UIAlertActionStyleDefault handler:^(UIAlertAction * _Nonnull action) {
         okHandler();
     }]];
-    [alert addAction:[UIAlertAction actionWithTitle:@"No!" style:UIAlertActionStyleCancel handler:nil]];
+    [alert addAction:[UIAlertAction actionWithTitle:@"Hayır!" style:UIAlertActionStyleCancel handler:nil]];
 
     [topMostController() presentViewController:alert animated:YES completion:nil];
 
     return nil;
 };
 + (BOOL)showConfirmation:(void(^)(void))okHandler cancelHandler:(void(^)(void))cancelHandler title:(NSString *)title {
-    UIAlertController* alert = [UIAlertController alertControllerWithTitle:title message:@"Are you sure?" preferredStyle:UIAlertControllerStyleAlert];
-    [alert addAction:[UIAlertAction actionWithTitle:@"Yes" style:UIAlertActionStyleDefault handler:^(UIAlertAction * _Nonnull action) {
+    UIAlertController* alert = [UIAlertController alertControllerWithTitle:SCILocalized(title) message:@"Emin misin?" preferredStyle:UIAlertControllerStyleAlert];
+    [alert addAction:[UIAlertAction actionWithTitle:@"Evet" style:UIAlertActionStyleDefault handler:^(UIAlertAction * _Nonnull action) {
         okHandler();
     }]];
-    [alert addAction:[UIAlertAction actionWithTitle:@"No!" style:UIAlertActionStyleCancel handler:^(UIAlertAction * _Nonnull action) {
+    [alert addAction:[UIAlertAction actionWithTitle:@"Hayır!" style:UIAlertActionStyleCancel handler:^(UIAlertAction * _Nonnull action) {
         if (cancelHandler != nil) {
             cancelHandler();
         }
@@ -244,11 +279,11 @@
     return [self showConfirmation:okHandler cancelHandler:cancelHandler title:nil];
 }
 + (void)showRestartConfirmation {
-    UIAlertController* alert = [UIAlertController alertControllerWithTitle:@"Restart required" message:@"You must restart the app to apply this change" preferredStyle:UIAlertControllerStyleAlert];
-    [alert addAction:[UIAlertAction actionWithTitle:@"Restart" style:UIAlertActionStyleDefault handler:^(UIAlertAction * _Nonnull action) {
+    UIAlertController* alert = [UIAlertController alertControllerWithTitle:@"Yeniden başlatma gerekli" message:@"Bu değişikliğin uygulanması için uygulamayı yeniden başlatmalısın" preferredStyle:UIAlertControllerStyleAlert];
+    [alert addAction:[UIAlertAction actionWithTitle:@"Yeniden başlat" style:UIAlertActionStyleDefault handler:^(UIAlertAction * _Nonnull action) {
         exit(0);
     }]];
-    [alert addAction:[UIAlertAction actionWithTitle:@"Later" style:UIAlertActionStyleCancel handler:nil]];
+    [alert addAction:[UIAlertAction actionWithTitle:@"Sonra" style:UIAlertActionStyleCancel handler:nil]];
 
     [topMostController() presentViewController:alert animated:YES completion:nil];
 };
@@ -274,7 +309,7 @@
     Class modelClass = NSClassFromString(@"IGActionableConfirmationToastViewModel");
     IGActionableConfirmationToastViewModel *model = [modelClass new];
     
-    [model setValue:title forKey:@"text_annotatedTitleText"];
+    [model setValue:SCILocalized(title) forKey:@"text_annotatedTitleText"];
     [model setValue:subtitle forKey:@"text_annotatedSubtitleText"];
 
     // Show new toast, after clearing existing one

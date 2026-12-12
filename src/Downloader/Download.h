@@ -11,7 +11,8 @@
 
 typedef NS_ENUM(NSUInteger, DownloadAction) {
     share,
-    quickLook
+    quickLook,
+    saveToVault
 };
 @property (nonatomic, readonly) DownloadAction action;
 @property (nonatomic, readonly) BOOL showProgress;

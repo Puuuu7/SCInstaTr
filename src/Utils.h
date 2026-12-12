@@ -43,6 +43,7 @@
 
 + (JGProgressHUD *)showErrorHUDWithDescription:(NSString *)errorDesc;
 + (JGProgressHUD *)showErrorHUDWithDescription:(NSString *)errorDesc dismissAfterDelay:(CGFloat)dismissDelay;
++ (JGProgressHUD *)showSuccessHUDWithDescription:(NSString *)description;
 
 // Media
 + (NSURL *)getPhotoUrl:(IGPhoto *)photo;

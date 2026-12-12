@@ -130,22 +130,22 @@ static char targetStaticRef[] = "target";
         [rightButton sizeToFit];
 
         [rightButton addAction:[UIAction actionWithHandler:^(__kindof UIAction * _Nonnull action) {
-            UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"Enter Emoji Text"
-                                                                           message:@"Click the Apply button after this to see the emoji"
+            UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"Emoji metnini gir"
+                                                                           message:@"Emojiyi görmek için bundan sonra Uygula düğmesine bas"
                                                                     preferredStyle:UIAlertControllerStyleAlert];
             
             [alert addTextFieldWithConfigurationHandler:^(UITextField *textField) {
-                textField.placeholder = @"Type emoji...";
+                textField.placeholder = @"Emoji yaz...";
             }];
             
-            [alert addAction:[UIAlertAction actionWithTitle:@"OK"
+            [alert addAction:[UIAlertAction actionWithTitle:@"Tamam"
                                                       style:UIAlertActionStyleDefault
                                                     handler:^(UIAlertAction *action) {
                 self.emojiText = alert.textFields[0].text;
                 [self applySCICustomTheme:@"Emoji"];
             }]];
             
-            [alert addAction:[UIAlertAction actionWithTitle:@"Cancel"
+            [alert addAction:[UIAlertAction actionWithTitle:@"İptal"
                                                       style:UIAlertActionStyleCancel
                                                     handler:nil]];
             
