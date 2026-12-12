@@ -5,6 +5,9 @@
 #import "SCISettingsBackup.h"
 #import "SCIStorageInfo.h"
 #import "../Features/General/SCIFakeLocation.h"
+#import "../Features/StoriesAndMessages/SCIAutoSave.h"
+#import "../Features/StoriesAndMessages/SCILockedChats.h"
+#import "../Features/Insights/SCIProfileAnalyzer.h"
 
 @implementation SCITweakSettings
 
@@ -245,6 +248,43 @@
                                             @"rows": @[
                                                 [SCISetting buttonCellWithTitle:@"Depolama kullanımı" subtitle:@"Kasa, günlük ve önbellek boyutları" icon:[SCISymbol symbolWithName:@"internaldrive"] action:^(void) { [SCIStorageInfo presentSummaryAlert]; }]
                                             ]
+                                        }]
+                ],
+                [SCISetting navigationCellWithTitle:@"Otomatik kayıt, sohbet kilidi, analiz"
+                                           subtitle:@""
+                                               icon:[SCISymbol symbolWithName:@"eye.slash"]
+                                        navSections:@[@{
+                                            @"header": @"Otomatik kayıt",
+                                            @"rows": @[
+                                                [SCISetting switchCellWithTitle:@"Hikâyeleri otomatik kaydet" subtitle:@"İzlediğin hikâyeler medya kasasına kopyalanır" defaultsKey:@"autosave_stories"],
+                                                [SCISetting switchCellWithTitle:@"Tek seferlik mesajları otomatik kaydet" subtitle:@"Açıp izlediğin tek seferlik ve tekrar izlenebilir DM fotoğraf ve videoları kasaya kopyalanır" defaultsKey:@"autosave_view_once"],
+                                                [SCISetting buttonCellWithTitle:@"Kayıt geçmişini sıfırla" subtitle:@"Daha önce kaydedilenler tekrar izlenirse yeniden kaydedilir" icon:[SCISymbol symbolWithName:@"arrow.counterclockwise"] action:^(void) {
+                                                    [SCIAutoSave resetHistory];
+                                                    [SCIUtils showSuccessHUDWithDescription:@"Geçmiş sıfırlandı"];
+                                                }]
+                                            ],
+                                            @"footer": @"Kayıtlar \"Kasa, sınırlar ve yedek\" sayfasındaki medya kasasına düşer. Yalnızca ekranda gerçekten gördüğün medya kaydedilir, Instagram'a ek istek gönderilmez. Başka birinin tek seferlik mesajını saklamadan önce onun gizliliğini düşün."
+                                        },
+                                        @{
+                                            @"header": @"Sohbet kilidi",
+                                            @"rows": @[
+                                                [SCISetting switchCellWithTitle:@"Sohbet kilidini kullan" subtitle:@"Kilitli sohbetler Face ID / şifre olmadan açılmaz. Sohbetin içinde sağ üstte kilit düğmesi çıkar" defaultsKey:@"chat_lock"],
+                                                [SCISetting switchCellWithTitle:@"Kilitli sohbetleri listeden gizle" subtitle:@"Kapalıyken satırlar bulanık görünür" defaultsKey:@"chat_lock_hide_rows"],
+                                                [SCISetting buttonCellWithTitle:@"Kilitli sohbetleri yönet" subtitle:@"Listeyi gör, kilidi kaldır" icon:[SCISymbol symbolWithName:@"lock"] action:^(void) { [SCILockedChats presentManager]; }],
+                                                [SCISetting buttonCellWithTitle:@"Kilitli sohbetleri göster" subtitle:@"Kimliğini doğrulayınca Instagram'dan çıkana kadar listede görünür" icon:[SCISymbol symbolWithName:@"eye"] action:^(void) { [SCILockedChats revealForThisSession]; }]
+                                            ],
+                                            @"footer": @"Sohbet kimliğiyle tanınır, yani ad değişse de kilit kalır. Instagram'ın iç yapısına bağlıdır; bir güncellemeden sonra çalışmayabilir. Kilit yalnızca bu cihazda geçerlidir ve uygulama değiştiricideki önizlemeyi gizlemez."
+                                        },
+                                        @{
+                                            @"header": @"Profile Analyzer",
+                                            @"rows": @[
+                                                [SCISetting buttonCellWithTitle:@"Analizi başlat" subtitle:@"Seni geri takip etmeyenler, yeni takipçiler, takibi bırakanlar" icon:[SCISymbol symbolWithName:@"person.2"] action:^(void) { [SCIProfileAnalyzer startAnalysisFromCurrentController]; }],
+                                                [SCISetting buttonCellWithTitle:@"Son raporu aç" subtitle:@"Instagram'a istek göndermeden son analizi göster" icon:[SCISymbol symbolWithName:@"doc.text.magnifyingglass"] action:^(void) { [SCIProfileAnalyzer openLastReport]; }],
+                                                [SCISetting buttonCellWithTitle:@"Analiz kayıtlarını sil" subtitle:@"Cihazdaki tüm anlık görüntüleri siler" icon:[SCISymbol symbolWithName:@"trash"] action:^(void) {
+                                                    [SCIUtils showConfirmation:^(void) { [SCIProfileAnalyzer deleteStoredSnapshots]; } title:@"Analiz kayıtları silinsin mi?"];
+                                                }]
+                                            ],
+                                            @"footer": @"Yalnızca butona basınca çalışır, arka planda hiçbir şey yapmaz. Listeler yavaş aralıklarla çekilir ve Instagram sınır koyarsa analiz 24 saat kapanır. Yine de her ek istek hesabının kısıtlanma riskini biraz artırır. Önceki analiz olmadan yeni ve ayrılan takipçiler gösterilemez."
                                         }]
                 ]
             ]
