@@ -52,6 +52,15 @@ jobs:
               env:
                 THEOS: ${{ github.workspace }}/theos
         
+            # The diagnostics screen lists hooks from src/Features/Diagnostics/SCIHookManifest.m.
+            # Warn (without failing the build) when it no longer matches the code.
+            - name: Check hook manifest
+              run: |
+                cd main
+                python3 tools/gen_hook_manifest.py --check || echo "::warning::SCIHookManifest.m is out of date. Run: python3 tools/gen_hook_manifest.py"
+              env:
+                THEOS: ${{ github.workspace }}/theos
+
             - name: SDK Caching
               id: SDK
               uses: actions/cache@v4

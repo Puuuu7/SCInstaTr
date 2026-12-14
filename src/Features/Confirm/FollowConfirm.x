@@ -1,5 +1,8 @@
+#import <objc/runtime.h>
+
 #import "../../Utils.h"
 #import "../../InstagramHeaders.h"
+#import "../Diagnostics/SCIHookHealth.h"
 
 ////////////////////////////////////////////////////////
 
@@ -92,7 +95,13 @@ static void hooked_listSectionController(id self, SEL _cmd, id arg1, id arg2) {
 
 %ctor {
     Class cls = objc_getClass("IGDirectDetailMembersKit.IGDirectThreadDetailsMembersListViewController");
-    if (!cls) return;
+    BOOL hookable = cls && class_getInstanceMethod(cls, @selector(listSectionController:didTapHeaderButtonWithViewModel:));
+
+    [SCIHookHealth recordManualHookInFile:@"Confirm/FollowConfirm.x"
+                                className:@"IGDirectDetailMembersKit.IGDirectThreadDetailsMembersListViewController"
+                                 selector:@"listSectionController:didTapHeaderButtonWithViewModel:"
+                                installed:hookable];
+    if (!hookable) return;
 
     MSHookMessageEx(
         cls,

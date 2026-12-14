@@ -2,6 +2,7 @@
 #import "InstagramHeaders.h"
 #import "Tweak.h"
 #import "Utils.h"
+#import "Features/Diagnostics/SCIHookHealth.h"
 
 ///////////////////////////////////////////////////////////
 
@@ -72,6 +73,11 @@ BOOL dmVisualMsgsViewedButtonEnabled = false;
             NSLog(@"[SCInsta] Displaying SCInsta first-time settings modal");
             [SCIUtils showSettingsVC:[self window]];
         }
+    });
+
+    // Tell the user once per Instagram version if hooks no longer match
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(8.0 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+        [SCIHookHealth notifyIfNeededAfterLaunch];
     });
 
     NSLog(@"[SCInsta] Cleaning cache...");

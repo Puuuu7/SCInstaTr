@@ -6,6 +6,7 @@
 > Eklenen özelliklerin hiçbiri henüz gerçek cihazda denenmedi. Çoğu Instagram'ın gizli (private) sınıflarına
 > bağlanır; bir Instagram sürümünde isimler değişirse ilgili özellik hata vermeden sessizce çalışmaz.
 > Derleme sonucunu GitHub'daki **Actions** sekmesinde görürsün, sorun çıkarsa hata günlüğünü paylaş.
+> Hangi hook'un çalışmadığını görmek için **SCInsta Ayarları → Tanılama** ekranını aç ve raporu paylaş.
 
 ---
 
@@ -46,6 +47,7 @@ Ayarların konumu: **SCInsta Ayarları → "Kasa, sınırlar ve yedek"**, **"Oto
 - **Ayar yedekleme**: Tüm ayarları JSON dosyası olarak dışa/içe aktarır.
 - **Depolama**: Kasa, günlük ve önbellek boyutlarını gösterir; önbelleği temizler.
 - **Feature Flags (deneysel)**: Instagram'ın deney ve yapılandırma yanıtlarını yalnızca bu cihazda değiştirir. Gözlemle, ara, deneyi adıyla zorla açık / kapalı yap; sayısal parametreleri kimliğiyle değiştir. Üst üste üç kararsız açılışta tüm ayarlar otomatik silinir ve özellik kapanır.
+- **Tanılama**: Her hook için sınıfın ve yöntemin kurulu Instagram sürümünde var olup olmadığını gösterir; Swift'e taşınmış sınıfları ayrıca işaretler. Rapor metin olarak paylaşılabilir. Instagram sürümü değişip sorun bulunursa açılışta bir kez bildirim çıkar.
 
 Ayrıntılı notlar ve sınırlar için [OZELLIKLER.md](OZELLIKLER.md) dosyasına bak.
 
@@ -136,6 +138,13 @@ Mac'in yoksa bu adımları atla; yukarıdaki GitHub Actions akışları aynı i�
 2. Depoyu klonla: `git clone --recurse-submodules https://github.com/Puuuu7/SCInstaTr`
 3. **Sideload için**: Çözülmüş bir Instagram IPA'sını güvenilir bir kaynaktan indir, adını `com.burbn.instagram.ipa` yap,
    proje klasörünün içinde `packages` adlı bir klasör oluşturup içine koy.
+
+### Hook listesi
+Hook ekledikten ya da kaldırdıktan sonra Tanılama ekranının listesini yenile (Theos kurulu olmalı):
+```sh
+$ python3 tools/gen_hook_manifest.py
+```
+GitHub Actions liste güncel değilse uyarı verir.
 
 ### Derleme betiği
 ```sh

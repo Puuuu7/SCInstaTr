@@ -9,6 +9,7 @@
 #import "../Features/StoriesAndMessages/SCILockedChats.h"
 #import "../Features/Insights/SCIProfileAnalyzer.h"
 #import "../Features/Experimental/SCIFeatureFlags.h"
+#import "../Features/Diagnostics/SCIHookHealthViewController.h"
 
 @implementation SCITweakSettings
 
@@ -327,6 +328,11 @@
                 //                         }
                 //                         ]
                 // ],
+                [SCISetting buttonCellWithTitle:@"Tanılama"
+                                       subtitle:@"Hook'ların bu Instagram sürümünde çalışıp çalışmadığını gösterir"
+                                           icon:[SCISymbol symbolWithName:@"stethoscope"]
+                                         action:^(void) { [SCIHookHealthViewController present]; }
+                ],
                 [SCISetting navigationCellWithTitle:@"Hata ayıklama"
                                            subtitle:@""
                                                icon:[SCISymbol symbolWithName:@"ladybug"]

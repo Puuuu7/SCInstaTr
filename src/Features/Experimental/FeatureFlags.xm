@@ -4,6 +4,7 @@
 #import "../../Utils.h"
 #import "../../InstagramHeaders.h"
 #import "SCIFeatureFlags.h"
+#import "../Diagnostics/SCIHookHealth.h"
 
 // Installs the Feature Flags overrides. Everything here is optional and defensive:
 //  - nothing is hooked unless the master switch was on at launch,
@@ -93,7 +94,7 @@ static long long new_getInt64Default(id self, SEL _cmd, unsigned long long param
 
 // The method must exist, take the expected number of arguments (including self and _cmd)
 // and return one of the expected types
-static BOOL sciInstall(Class cls, NSString *selectorName, NSUInteger argumentCount, const char *returnTypes, IMP replacement, IMP *original) {
+static BOOL sciInstallUnrecorded(Class cls, NSString *selectorName, NSUInteger argumentCount, const char *returnTypes, IMP replacement, IMP *original) {
     if (!cls) return NO;
 
     SEL selector = NSSelectorFromString(selectorName);
@@ -116,6 +117,17 @@ static BOOL sciInstall(Class cls, NSString *selectorName, NSUInteger argumentCou
 
     MSHookMessageEx(cls, selector, replacement, original);
     return YES;
+}
+
+static BOOL sciInstall(Class cls, NSString *selectorName, NSUInteger argumentCount, const char *returnTypes, IMP replacement, IMP *original) {
+    BOOL installed = sciInstallUnrecorded(cls, selectorName, argumentCount, returnTypes, replacement, original);
+    if (cls) {
+        [SCIHookHealth recordManualHookInFile:@"Experimental/FeatureFlags.xm"
+                                    className:NSStringFromClass(cls)
+                                     selector:selectorName
+                                    installed:installed];
+    }
+    return installed;
 }
 
 static void sciShowSafeModeNotice(void) {

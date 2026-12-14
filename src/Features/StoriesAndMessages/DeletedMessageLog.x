@@ -4,6 +4,7 @@
 #import "../../Utils.h"
 #import "../../InstagramHeaders.h"
 #import "SCIDeletedLog.h"
+#import "../Diagnostics/SCIHookHealth.h"
 
 // Feeds SCIDeletedLog.
 //
@@ -216,4 +217,10 @@ static BOOL sciHook(Class cls, NSString *selectorName, IMP replacement, IMP *ori
         || sciHook(applicator, @"_applyThreadUpdates:", (IMP)new_applyOne, (IMP *)&orig_applyOne);
 
     NSLog(@"[SCInsta] Deleted message log: %@", hooked ? @"hook installed" : @"IGDirectCacheUpdatesApplicator not found in this Instagram version");
+
+    // Any of the three variants is enough
+    [SCIHookHealth recordManualHookInFile:@"StoriesAndMessages/DeletedMessageLog.x"
+                                className:@"IGDirectCacheUpdatesApplicator"
+                                 selector:@"_applyThreadUpdates:(completion:)(userAccess:)"
+                                installed:hooked];
 }

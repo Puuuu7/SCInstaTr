@@ -17,6 +17,7 @@ SCInsta v1.1.1 üzerine, arayüzü Türkçe olan ek özellikler. Ayarlar:
 | Sohbet kilidi | Kilitli sohbet Face ID / şifre olmadan açılmaz; listede bulanık görünür veya gizlenir; uygulamadan çıkınca kilit yeniden devreye girer. Anahtarlar ve yönetici ayarlarda. Sohbeti kilitlemek için **sohbetin içinde üç parmakla yaklaşık 1,2 sn basılı tut** (sohbette görünen düğme yok); Mesajlar ekranında aynı hareket yöneticiyi açar. |
 | Feature Flags | Instagram'ın deney ve yapılandırma yanıtlarını yalnızca bu cihazda değiştirir. Gözlemle, ara, deneyi adıyla zorla açık / kapalı yap; sayısal parametreleri kimliğiyle değiştir. Ana şalter kapalıyken hiçbir şeye dokunmaz. |
 | Profil fotoğrafını büyüt | Profil fotoğrafına basılı tutunca tam ekran görüntüleyici: önce küçük sürüm, ardından yüksek çözünürlük; yakınlaştır, paylaş, kasaya kaydet. Açıkken aynı hareketteki hızlı kaydetme yerine bu açılır. |
+| Tanılama | Ayarlar ana sayfasındaki "Tanılama" satırı. Her hook için sınıf ve yöntemin bu Instagram sürümünde olup olmadığını gösterir: çalışıyor, Swift'e taşınmış (düzeltilebilir), yöntem yok, sınıf yok. Rapor paylaşılabilir; satıra dokununca kopyalanır. Instagram sürümü değişip sorun varsa açılışta bir kez bildirim çıkar. |
 | Profile Analyzer | Seni geri takip etmeyenler, takip etmediklerin, önceki analize göre yeni ve ayrılan takipçiler. Yalnızca butona basınca çalışır. |
 
 ## Önemli notlar
@@ -47,4 +48,8 @@ SCInsta v1.1.1 üzerine, arayüzü Türkçe olan ek özellikler. Ayarlar:
   Anlık görüntüler `Documents/SCInstaAnalyzer` içinde tutulur (en fazla 6).
 - Profil fotoğrafı görüntüleyici yüksek çözünürlük için `users/<id>/info/` çağrısını yalnızca fotoğrafa basılı
   tutunca yapar. Bu çağrı Profile Analyzer'ın 24 saatlik sınır duraklamasına uyar: Instagram sınır koyarsa ikisi de kapanır.
+- Tanılama listesi `tools/gen_hook_manifest.py` ile Logos çıktısından üretilir (`SCIHookManifest.m`). "Çalışıyor" yalnızca
+  hook'un takıldığını gösterir; özelliğin doğru davrandığını garanti etmez. Elle kurulan hook'lar (Feature Flags, silinen
+  mesaj günlüğü, grup üyeleri takip onayı) kurulum sonucunu kendileri bildirir. Profil "daha fazla" düğmesi Instagram
+  ~432'den sonra Swift'e taşındı (`IGProfileNavigation.IGBadgedNavigationButton`); ayarları açan uzun basma artık iki adı da dener.
 - Lisans: GPL-3.0 (SCInsta ile aynı).
