@@ -347,7 +347,7 @@ static void initDownloaders () {
 }
 %new - (void)addLongPressGestureRecognizer {
     // didMoveToSuperview can run many times for the same view: add the gesture only once
-    static const char kInstalledKey;
+    static char kInstalledKey; // not const: .xm is Objective-C++
     if (objc_getAssociatedObject(self, &kInstalledKey)) return;
     objc_setAssociatedObject(self, &kInstalledKey, @YES, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
 
