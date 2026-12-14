@@ -10,7 +10,8 @@
 - (void)didMoveToWindow {
     %orig;
 
-    if ([self.accessibilityIdentifier isEqualToString:@"profile-more-button"]) {
+    // %init(Group, Cls = expr) types self as id: go through UIView for property access
+    if ([((UIView *)self).accessibilityIdentifier isEqualToString:@"profile-more-button"]) {
         [self addLongPressGestureRecognizer];
     }
 
@@ -18,7 +19,7 @@
 }
 
 %new - (void)addLongPressGestureRecognizer {
-    if ([self.gestureRecognizers count] == 0) {
+    if ([((UIView *)self).gestureRecognizers count] == 0) {
         NSLog(@"[SCInsta] Adding tweak settings long press gesture recognizer");
 
         UILongPressGestureRecognizer *longPress = [[UILongPressGestureRecognizer alloc] initWithTarget:self action:@selector(handleLongPress:)];
