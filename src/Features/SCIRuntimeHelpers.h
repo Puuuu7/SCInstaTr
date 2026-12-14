@@ -2,6 +2,11 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
+// C linkage: these are also called from .xm (Objective-C++) files
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 // Small defensive helpers for reading Instagram's private objects.
 // Everything here returns nil instead of throwing when a selector or ivar does not exist.
 
@@ -26,5 +31,9 @@ UIViewController * _Nullable SCIFindViewController(UIViewController * _Nullable 
 
 // IGUserSession of the logged-in account (read from the app windows).
 id _Nullable SCICurrentUserSession(void);
+
+#ifdef __cplusplus
+}
+#endif
 
 NS_ASSUME_NONNULL_END
