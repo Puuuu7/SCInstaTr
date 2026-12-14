@@ -2,61 +2,13 @@
 #import "SCIHookManifest.h"
 #import "../../Utils.h"
 #import "../../Tweak.h"
+#import "../../SCIClassAlias.h"
 
 #import <objc/runtime.h>
 
 NSString * const SCITestedInstagramVersion = @"418.2.0";
 
 static NSString * const kSCIHookHealthLastVersionKey = @"hook_health_last_ig_version";
-
-// MARK: - Known Swift names
-
-// Classes Instagram moved into Swift modules in versions after 418 (seen up to 457).
-// With the plain ObjC name, objc_getClass returns nil and Logos silently skips the hook.
-static NSDictionary<NSString *, NSArray<NSString *> *> *SCIKnownSwiftNames(void) {
-    static NSDictionary *names;
-    static dispatch_once_t once;
-    dispatch_once(&once, ^{
-        names = @{
-            @"IGBadgedNavigationButton": @[@"IGProfileNavigation.IGBadgedNavigationButton", @"_TtC19IGProfileNavigation24IGBadgedNavigationButton"],
-            @"IGMainStoryTrayDataSource": @[@"IGMainStoryTrayDataSource.IGMainStoryTrayDataSource"],
-            @"IGDirectNotesTrayRowCell": @[@"IGDirectNotesTrayUISwift.IGDirectNotesTrayRowCell"],
-            @"IGDirectInboxViewController": @[@"IGDirectInboxViewController.IGDirectInboxViewController"],
-            @"IGDirectComposer": @[@"IGDirectComposer.IGDirectComposer"],
-            @"IGVideoPlayerOverlayContainerView": @[@"IGModernFeedVideoOverlays.IGVideoPlayerOverlayContainerView"],
-            @"IGSundialViewerVerticalUFI": @[@"IGSundialViewerVerticalUFI.IGSundialViewerVerticalUFI"],
-            @"IGSundialFeedDataSource": @[@"_TtC13IGSundialFeed23IGSundialFeedDataSource", @"IGSundialFeedDataSource.IGSundialFeedDataSource"],
-            @"IGSuggestionsUnitViewModel": @[@"IGSuggestionsUnit.IGSuggestionsUnitViewModel"],
-            @"IGStoryFullscreenDefaultFooterView": @[@"IGStoryDefaultFooter.IGStoryFullscreenDefaultFooterView"],
-            @"IGStoryAdsOptInTextView": @[@"IGStoryAdsUI.IGStoryAdsOptInTextView"],
-            @"IGStoryAdsManager": @[@"IGStoryAdsManager.IGStoryAdsManager"],
-            @"IGSearchListKitDataSource": @[@"IGGenericSearch.IGSearchListKitDataSource"],
-            @"IGSearchEntityRouter": @[@"IGSearchEntityRouter.IGSearchEntityRouter"],
-            @"IGRecentSearchStore": @[@"IGRecentSearchStore.IGRecentSearchStore"],
-            @"IGProfileHeaderView": @[@"IGProfileHeader.IGProfileHeaderView"],
-            @"IGFollowController": @[@"IGFollowing.IGFollowController", @"_TtC11IGFollowing18IGFollowController"],
-            @"IGExploreListKitDataSource": @[@"IGExploreViewControllerSwift.IGExploreListKitDataSource"],
-            @"IGDirectVisualMessageViewerSession": @[@"IGDirectVisualMessageViewerSession.IGDirectVisualMessageViewerSession"],
-            @"IGDirectVisualMessageReplayService": @[@"IGDirectVisualMessageServiceKit.IGDirectVisualMessageReplayService"],
-            @"IGDirectThreadViewMetaAISummaryFeatureController": @[@"IGDirectThreadViewMetaAISummaryFeatureController.IGDirectThreadViewMetaAISummaryFeatureController"],
-            @"IGDirectThreadViewListAdapterDataSource": @[@"IGDirectThreadViewListAdapterDataSource.IGDirectThreadViewListAdapterDataSource"],
-            @"IGDirectMediaViewerViewController": @[@"IGDirectMediaViewerKitSwift.IGDirectMediaViewerViewController"],
-            @"IGDirectMediaPickerViewController": @[@"IGDirectMediaPicker.IGDirectMediaPickerViewController"],
-            @"IGDirectInboxNavigationHeaderView": @[@"IGDirectInboxNavigationHeaderView.IGDirectInboxNavigationHeaderView"],
-            @"IGDirectInboxListAdapterDataSource": @[@"IGDirectInboxListAdapterDataSource.IGDirectInboxListAdapterDataSource"],
-            @"IGDirectInboxHeaderSectionController": @[@"IGDirectInboxViewControllerSwift.IGDirectInboxHeaderSectionController"],
-            @"IGCreationTextToolView": @[@"IGStoryPostCaptureTextControls.IGCreationTextToolView"],
-            @"IGContextualFeedViewController": @[@"IGContextualFeedViewController.IGContextualFeedViewController"],
-            @"IGChainingFeedViewController": @[@"IGPostChainingFeed.IGChainingFeedViewController"],
-            @"IGFeedItemPagePhotoCell": @[@"IGFeedItemPageCell.IGFeedItemPagePhotoCell"],
-            @"IGInFeedStoriesTrayModel": @[@"IGInFeedStories.IGInFeedStoriesTrayModel"],
-            @"IGSearchResultViewModel": @[@"IGSearchViewModels.IGSearchResultViewModel"],
-            @"IGStoryColorPickingControls": @[@"IGStoryPostCaptureDrawingControls.IGStoryColorPickingControls"],
-            @"IGStoryCreationDrawingViewController": @[@"IGStoryPostCaptureDrawing.IGStoryCreationDrawingViewController"],
-        };
-    });
-    return names;
-}
 
 // MARK: - Check
 
@@ -85,7 +37,7 @@ static NSDictionary<NSString *, NSArray<NSString *> *> *SCIKnownSwiftNames(void)
             }
             return self.selectorName ? @"Çalışıyor" : @"Sınıf bulundu";
         case SCIHookStatusRenamed:
-            return [NSString stringWithFormat:@"Devre dışı: sınıf Swift'e taşınmış (%@)", self.resolvedName];
+            return [NSString stringWithFormat:@"Devre dışı: sınıf Swift'e taşınmış (%@), eşleme kapalı", self.resolvedName];
         case SCIHookStatusMissingMethod:
             return self.manual ? @"Kurulamadı: yöntem bu sürümde yok" : @"Devre dışı: yöntem bu sürümde yok";
         case SCIHookStatusMissingClass:
@@ -190,7 +142,7 @@ static NSMutableArray<SCIHookCheck *> *sciManualChecks;
 
         if (installed) check.status = SCIHookStatusOK;
         else if (!cls) check.status = SCIHookStatusMissingClass;
-        else if ([resolved isEqualToString:className]) check.status = SCIHookStatusMissingMethod;
+        else if ([resolved isEqualToString:className] || SCIClassAliasesEnabled()) check.status = SCIHookStatusMissingMethod;
         else check.status = SCIHookStatusRenamed;
 
         [sciManualChecks addObject:check];
@@ -198,25 +150,8 @@ static NSMutableArray<SCIHookCheck *> *sciManualChecks;
 }
 
 + (nullable Class)resolveClassNamed:(NSString *)name resolvedName:(NSString * _Nullable * _Nullable)resolvedName {
-    NSMutableArray<NSString *> *candidates = [NSMutableArray arrayWithObject:name];
-    [candidates addObjectsFromArray:SCIKnownSwiftNames()[name] ?: @[]];
-
-    // Common Instagram pattern: a Swift module named after its main class
-    if (![name hasPrefix:@"_Tt"] && ![name containsString:@"."]) {
-        [candidates addObject:[NSString stringWithFormat:@"%@.%@", name, name]];
-        [candidates addObject:[NSString stringWithFormat:@"%@Swift.%@", name, name]];
-    }
-
-    for (NSString *candidate in candidates) {
-        Class cls = objc_getClass(candidate.UTF8String);
-        if (cls) {
-            if (resolvedName) *resolvedName = candidate;
-            return cls;
-        }
-    }
-
-    if (resolvedName) *resolvedName = nil;
-    return nil;
+    // Always looks at every known name, whatever the setting, so the report can say where a class went
+    return SCIResolveClassAnyName(name, resolvedName);
 }
 
 + (BOOL)class:(Class)cls hasSelector:(SEL)selector classMethod:(BOOL)classMethod {
@@ -240,13 +175,14 @@ static NSMutableArray<SCIHookCheck *> *sciManualChecks;
         return check;
     }
 
-    // Logos looks a hook's class up by its plain name only, unless the hook resolves it in code
+    // Our lookups (Logos hooks included) reach Swift names through SCIClassAlias unless that is turned off;
+    // hooks bound with %init(Group, Cls = expr) resolve the class themselves
     BOOL plainName = [resolved isEqualToString:check.className];
     BOOL resolvedInCode = (entry.flags & SCIHookManifestFlagCustomInit) != 0;
+    BOOL bound = plainName || resolvedInCode || SCIClassAliasesEnabled();
 
     if (!check.selectorName) {
-        // Plain lookups in our code use only the name written there
-        check.status = plainName ? SCIHookStatusOK : SCIHookStatusRenamed;
+        check.status = bound ? SCIHookStatusOK : SCIHookStatusRenamed;
         return check;
     }
 
@@ -255,7 +191,7 @@ static NSMutableArray<SCIHookCheck *> *sciManualChecks;
         return check;
     }
 
-    check.status = (plainName || resolvedInCode) ? SCIHookStatusOK : SCIHookStatusRenamed;
+    check.status = bound ? SCIHookStatusOK : SCIHookStatusRenamed;
     return check;
 }
 

@@ -348,6 +348,7 @@
                                             @"header": @"SCInsta",
                                             @"rows": @[
                                                 [SCISetting switchCellWithTitle:@"Ayarlara hızlı erişimi etkinleştir" subtitle:@"Ana sayfa sekmesine basılı tutarak SCInsta ayarlarını açar" defaultsKey:@"settings_shortcut" requiresRestart:YES],
+                                                [SCISetting switchCellWithTitle:@"Swift sınıf eşlemesini kapat" subtitle:@"Yeni Instagram sürümlerinde Swift'e taşınmış sınıflara bağlanmayı durdurur. Bir güncellemeden sonra çökme olursa açmayı dene" defaultsKey:@"disable_swift_class_aliases" requiresRestart:YES],
                                                 [SCISetting switchCellWithTitle:@"Uygulama açılırken ayarları göster" subtitle:@"Uygulama açılırken SCInsta ayarlarını otomatik açar" defaultsKey:@"tweak_settings_app_launch"],
                                                 [SCISetting buttonCellWithTitle:@"Karşılama durumunu sıfırla"
                                                                            subtitle:@""

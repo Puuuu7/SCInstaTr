@@ -128,8 +128,8 @@ static NSString *SCIFeatureTitleForFile(NSString *file) {
 - (NSString *)tableView:(UITableView *)tableView titleForFooterInSection:(NSInteger)section {
     if (section != 0) return nil;
     return @"Her hook için sınıfın ve yöntemin bu Instagram sürümünde var olup olmadığına bakılır. \"Çalışıyor\" hook'un "
-           @"takıldığını gösterir, özelliğin doğru davrandığını garanti etmez. \"Swift'e taşınmış\" olanlar düzeltilebilir: "
-           @"Instagram sınıfı yeni bir adla taşımış. Satıra dokununca kopyalanır, raporu paylaşmak için sağ üstteki düğmeyi kullan.";
+           @"takıldığını gösterir, özelliğin doğru davrandığını garanti etmez. \"Swift adıyla\" yazanlar, Instagram'ın yeni bir "
+           @"Swift adına taşıdığı ve eklentinin o adla bağladığı sınıflardır. Satıra dokununca kopyalanır, raporu paylaşmak için sağ üstteki düğmeyi kullan.";
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {

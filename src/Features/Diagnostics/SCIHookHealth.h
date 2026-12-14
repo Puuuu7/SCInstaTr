@@ -7,7 +7,7 @@ extern NSString * const SCITestedInstagramVersion;
 
 typedef NS_ENUM(NSInteger, SCIHookStatus) {
     SCIHookStatusOK,            // class and method found, hook is active
-    SCIHookStatusRenamed,       // plain name missing, but a Swift module name exists: hook is inactive, fixable
+    SCIHookStatusRenamed,       // only a Swift name exists and the Swift name mapping is turned off
     SCIHookStatusMissingMethod, // class found, method gone
     SCIHookStatusMissingClass,  // class not found under any known name
 };

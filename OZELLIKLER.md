@@ -52,4 +52,10 @@ SCInsta v1.1.1 üzerine, arayüzü Türkçe olan ek özellikler. Ayarlar:
   hook'un takıldığını gösterir; özelliğin doğru davrandığını garanti etmez. Elle kurulan hook'lar (Feature Flags, silinen
   mesaj günlüğü, grup üyeleri takip onayı) kurulum sonucunu kendileri bildirir. Profil "daha fazla" düğmesi Instagram
   ~432'den sonra Swift'e taşındı (`IGProfileNavigation.IGBadgedNavigationButton`); ayarları açan uzun basma artık iki adı da dener.
+- Swift sınıf eşlemesi: Instagram ~420'den sonra birçok sınıfı Swift modüllerine taşıdı (ör. `IGDirectComposer` →
+  `IGDirectComposer.IGDirectComposer`). `src/SCIClassAlias.h` her kaynak dosyaya eklenir ve eklentinin kendi
+  `objc_getClass` / `NSClassFromString` çağrılarını (Logos'un `%hook` için ürettikleri dahil) önce eski adla, bulunamazsa
+  bilinen ve tahmin edilen Swift adlarıyla arar. Instagram'ın kendi aramalarına dokunmaz. 35 sınıfın yeni adı, 457'de test
+  edilen Sparkle'dan alındı. Yeni bir sürümde yöntem imzası değiştiyse bu hook'lar çökmeye yol açabilir:
+  Hata ayıklama → "Swift sınıf eşlemesini kapat" ile eski davranışa dönülür.
 - Lisans: GPL-3.0 (SCInsta ile aynı).
