@@ -15,7 +15,7 @@ static unsigned long long sizeOfPath(NSString *path) {
     unsigned long long total = 0;
     NSDirectoryEnumerator *enumerator = [fileManager enumeratorAtPath:path];
 
-    for (NSString *relativePath in enumerator) {
+    for (__unused NSString *relativePath in enumerator) {
         NSDictionary *attributes = enumerator.fileAttributes;
         if ([attributes.fileType isEqualToString:NSFileTypeRegular]) {
             total += attributes.fileSize;
