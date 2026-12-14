@@ -1,4 +1,9 @@
 #import <substrate.h>
+
+// Guard: the Makefile must force-include SCIClassAlias.h, otherwise Swift-renamed classes are silently not hooked
+#ifndef SCI_CLASS_ALIAS_H
+#error "SCIClassAlias.h is not force-included: check -include in the Makefile CFLAGS"
+#endif
 #import "InstagramHeaders.h"
 #import "Tweak.h"
 #import "Utils.h"
