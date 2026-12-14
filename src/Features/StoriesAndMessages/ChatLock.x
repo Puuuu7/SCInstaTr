@@ -26,8 +26,9 @@
 - (void)viewDidAppear:(BOOL)animated {
     %orig;
 
-    [SCILockedChats installSecretGestureOnView:self.view forThread:NO];
-    [SCILockedChats inboxDidAppear:self];
+    // Only forward-declared in the headers: reach UIViewController API through a cast
+    [SCILockedChats installSecretGestureOnView:((UIViewController *)self).view forThread:NO];
+    [SCILockedChats inboxDidAppear:(UIViewController *)self];
 }
 %end
 
